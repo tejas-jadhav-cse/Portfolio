@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content";
+import { faceParts, type FacePart } from "./face-parts";
 
 /** Turns towards the pointer, a few degrees at most. */
 function useLean(max: number) {
@@ -102,28 +103,57 @@ export function Thinker() {
   );
 }
 
-/** Sits between "Quiet" and "guy." and says shh. */
+const partAt = (el: Element | null) => (el?.closest("[data-part]")?.getAttribute("data-part") ?? null) as FacePart | null;
+
+/** Sits between "Quiet" and "guy." and names whichever part of my face you point at or tap. */
 export function HeadlineFace() {
-  const [says, setSays] = useState(-1);
-  const lines = site.headlineSays;
+  const [part, setPart] = useState<FacePart | null>(null);
+  const [pokes, setPokes] = useState(0);
+  const mouse = useRef<{ x: number; y: number } | null>(null);
+  const line = part && site.faceSays[part];
+
   return (
     <button
       type="button"
-      aria-label={says < 0 ? "Say hi to Tejas" : `Tejas says: ${lines[says]}`}
+      aria-label={line ? `Tejas says: ${line}` : "Say hi to Tejas"}
       data-cursor="Boop"
-      onClick={() => setSays((n) => (n + 1) % lines.length)}
-      className="headline-face group relative mx-[0.08em] inline-block w-[0.86em] align-[-0.2em]"
+      onPointerMove={(event) => {
+        if (event.pointerType !== "mouse") return;
+        mouse.current = { x: event.clientX, y: event.clientY };
+        setPart(partAt(event.target as Element));
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "mouse") return;
+        mouse.current = null;
+        setPart(null);
+      }}
+      // The face grows under a still pointer, so look again once it settles
+      onTransitionEnd={() => mouse.current && setPart(partAt(document.elementFromPoint(mouse.current.x, mouse.current.y)))}
+      onClick={(event) => {
+        // The keyboard has no position, so it goes through the parts one by one
+        const next = event.detail ? partAt(event.target as Element) : faceParts[pokes % faceParts.length].part;
+        setPart(next);
+        setPokes((n) => n + 1);
+      }}
+      className="headline-face relative mx-[0.08em] inline-block w-[0.86em] align-[-0.2em]"
     >
-      <Image src="/stickers/face.webp" alt="" width={626} height={777} sizes="100px" priority className="w-full drop-shadow-[0_4px_10px_rgb(12_12_16/0.18)]" />
-      <span
-        key={says}
-        aria-hidden
-        className={`absolute bottom-[96%] left-[70%] w-max rounded-2xl rounded-bl-sm bg-ink px-3 py-1.5 text-base leading-tight tracking-[-0.03em] text-white ${
-          says < 0 ? "scale-50 opacity-0 transition-[scale,opacity] duration-300 ease-soft group-hover:scale-100 group-hover:opacity-100" : "pop"
-        }`}
-      >
-        {lines[Math.max(0, says)]}
+      <span className="headline-face-zoom relative block">
+        <Image src="/stickers/face.webp" alt="" width={626} height={777} sizes="160px" priority className="w-full drop-shadow-[0_4px_10px_rgb(12_12_16/0.18)]" />
+        <svg viewBox="0 0 626 777" aria-hidden className="absolute inset-0 size-full" fill="transparent">
+          {faceParts.map((p) => (
+            <path key={p.part} data-part={p.part} d={p.d} />
+          ))}
+        </svg>
       </span>
+      {line && (
+        <span
+          key={`${part}-${pokes}`}
+          aria-hidden
+          className="pop pointer-events-none absolute bottom-[112%] left-[70%] z-10 w-max max-w-40 rounded-2xl rounded-bl-sm bg-ink px-3 py-1.5 text-left text-base leading-tight tracking-[-0.03em] text-white sm:max-w-none"
+        >
+          {line}
+        </span>
+      )}
     </button>
   );
 }

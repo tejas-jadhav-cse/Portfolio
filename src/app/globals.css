@@ -596,12 +596,13 @@ html[data-intro] .intro {
   animation: face-pop 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
   animation-delay: calc(var(--intro, 0s) + 0.55s);
 }
-.headline-face img {
-  transform-origin: 50% 90%;
+.headline-face-zoom {
+  transform-origin: 50% 50%;
   transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-.headline-face:hover img {
-  transform: translateY(-9%) rotate(-9deg) scale(1.12);
+/* Grows from the middle, so the part under the pointer stays easy to hit */
+.headline-face:hover .headline-face-zoom {
+  transform: scale(1.5);
 }
 @keyframes face-pop {
   from {

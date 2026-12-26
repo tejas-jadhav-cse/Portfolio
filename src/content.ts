@@ -4,6 +4,7 @@
  * Icon names come from src/components/Icon.tsx.
  */
 import type { IconName } from "@/components/Icon";
+import type { FacePart } from "@/components/face-parts";
 
 export type ArtName = "ticket" | "crowd" | "interviews" | "score" | "seats" | "garba";
 
@@ -69,8 +70,22 @@ export const site = {
     ],
     done: "pixel perfect. chai break.",
   },
-  // My face in the headline
-  headlineSays: ["Shh.", "Hi. That’s my nose.", "Okay, one more.", "We’re friends now."],
+  // My face in the headline: what each part says when you point at it or tap it
+  faceSays: {
+    hair: "That’s my hair.",
+    forehead: "That’s my forehead.",
+    eyebrows: "Those are my eyebrows.",
+    eyes: "Ow! Those are my eyes.",
+    glasses: "Those are my glasses.",
+    ears: "Those are my ears.",
+    cheeks: "That’s my cheek.",
+    nose: "Hi. That’s my nose.",
+    moustache: "That’s my moustache.",
+    lips: "Shh. Those are my lips.",
+    teeth: "Those are my teeth.",
+    beard: "That’s my beard.",
+    chin: "That’s my chin.",
+  } satisfies Record<FacePart, string>,
   nashik: { word: "Nashik", says: "Grapes, ghats and me. In that order.", footerSays: "Best cooked after 9 pm. Like me." },
   thinking: {
     questions: [
