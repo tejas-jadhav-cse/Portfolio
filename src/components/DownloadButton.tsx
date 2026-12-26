@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useState, type PointerEvent } from "react";
 import { site } from "@/content";
+import { NameTag } from "./RoleCursor";
 
 const spring = { stiffness: 260, damping: 18, mass: 0.5 };
 const confetti = ["var(--accent)", "#17C964", "#F4502E", "#FFC531"];
@@ -110,12 +111,9 @@ export function DownloadButton({ dark = false }: { dark?: boolean }) {
                   <span className="mt-1.5 block h-1 rounded-full bg-line" />
                   <span className="mt-1 block h-1 w-3/4 rounded-full bg-line" />
                 </motion.span>
-                <span className="flex items-start">
-                  <svg viewBox="0 0 100 100" className="size-6.5 shrink-0">
-                    <path d="M22 12L82 46L54 54L42 84Z" fill="#17C964" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
-                  </svg>
-                  <span className="mt-5 bg-[#17C964] px-2.5 py-1 text-base font-medium whitespace-nowrap text-ink">Recruiter: mine!</span>
-                </span>
+                <NameTag fill="#17C964" ink="#0C0C10">
+                  Recruiter: mine!
+                </NameTag>
               </motion.span>
               {Array.from({ length: 12 }, (_, i) => {
                 const angle = (i / 12) * Math.PI * 2;

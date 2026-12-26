@@ -68,8 +68,8 @@ export function CursorTag() {
     <motion.div aria-hidden className="pointer-events-none fixed top-0 left-0 z-50" style={{ x: sx, y: sy }}>
       <span
         data-cursor-tag
-        className={`absolute top-6 bg-[#FF5FA8] px-2.5 py-1 text-base font-medium whitespace-nowrap text-ink transition-[opacity,scale] duration-200 ${
-          flip ? "right-1 origin-top-right" : "left-5 origin-top-left"
+        className={`absolute top-5 rounded-full bg-ink px-2.5 py-0.5 text-sm font-medium whitespace-nowrap text-white transition-[opacity,scale] duration-200 ${
+          flip ? "right-1 origin-top-right" : "left-4 origin-top-left"
         } ${visible ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
       >
         {label}

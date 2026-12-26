@@ -11,7 +11,7 @@ import { site } from "@/content";
 
 export const metadata: Metadata = {
   title: "Works",
-  description: `Five big things and five live projects by ${site.name}: ${site.projects.map((p) => p.name).join(", ")}.`,
+  description: `Six big things and five live projects by ${site.name}: ${site.projects.map((p) => p.name).join(", ")}.`,
   alternates: { canonical: "/works" },
 };
 
@@ -29,7 +29,7 @@ export default function Works() {
         </div>
         <h1 className="display mt-8">
           <span className="block">
-            <RisingWords text="Five things" start={0.08} />
+            <RisingWords text="Six things" start={0.08} />
           </span>
           <span className="block">
             <RisingWords text="I didn’t leave half done." start={0.2} />

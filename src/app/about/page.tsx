@@ -8,6 +8,7 @@ import { Goodbye } from "@/components/Goodbye";
 import { Arrow, Icon } from "@/components/Icon";
 import { Months } from "@/components/Months";
 import { Photo } from "@/components/Photo";
+import { RabbitHoles } from "@/components/RabbitHoles";
 import { Reveal } from "@/components/Reveal";
 import { Settings } from "@/components/Settings";
 import { SkillBoard } from "@/components/SkillBoard";
@@ -48,7 +49,7 @@ export default function About() {
             width={640}
             height={640}
             priority
-            className="wobble size-full"
+            className="size-full"
           />
         </div>
         <h1 className="mt-7 text-[clamp(2.875rem,5.4vw,4.375rem)] leading-none tracking-[-0.055em]">
@@ -194,6 +195,14 @@ export default function About() {
         </Eyebrow>
         <p className="mt-6 text-xl">Every skill, coloured by which part of me uses it.</p>
         <SkillBoard />
+      </section>
+
+      <section className={`${wrap} pt-36 text-center`}>
+        <Eyebrow as="h2" from="globe" to="smile">
+          My rabbit holes
+        </Eyebrow>
+        <p className="mt-6 text-xl">Yes, I read real books. Please don’t ask which page I’m on.</p>
+        <RabbitHoles />
       </section>
 
       <section className={`${wrap} pt-36 text-center`}>

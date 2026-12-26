@@ -4,17 +4,17 @@ import { motion } from "motion/react";
 import { useRef } from "react";
 import { site } from "@/content";
 import { emailHref } from "@/lib/links";
-import { Avatar } from "./Avatar";
 import { DinnerClock } from "./DinnerClock";
 import { PillButton } from "./PillButton";
 import { Reveal } from "./Reveal";
+import { Face, Thinker } from "./Stickers";
 
 const tags = [
   { text: "Figma", at: "left-[5%] top-[16%]", tilt: -7, bg: "#EFEBFF", ink: "#4326C9" },
   { text: "Python", at: "left-[15%] top-[58%]", tilt: 5, bg: "#DDF7E5", ink: "#0B6B31" },
   { text: "React", at: "right-[14%] top-[20%]", tilt: 6, bg: "#DDEBFF", ink: "#1348B8" },
   { text: "MySQL", at: "right-[4%] top-[46%]", tilt: -5, bg: "#FFE9D6", ink: "#9A3D00" },
-  { text: "a good stove", at: "right-[17%] top-[73%]", tilt: -9, bg: "#FFF1C2", ink: "#6B4B00" },
+  { text: "a good stove", at: "right-[9%] top-[76%]", tilt: -9, bg: "#FFF1C2", ink: "#6B4B00" },
 ];
 
 /** The end of every page. Look at a button and the headphones come off. */
@@ -54,9 +54,7 @@ export function Goodbye({ page }: { page: keyof typeof site.goodbye }) {
         ))}
       </div>
 
-      <Reveal>
-        <Avatar />
-      </Reveal>
+      <Reveal className="relative">{page === "about" ? <Thinker /> : <Face />}</Reveal>
       <Reveal delay={0.08}>
         <h2 id="goodbye-title" className="mt-7 text-[clamp(2.625rem,5.2vw,4.125rem)] leading-[1.04] tracking-[-0.055em]">
           {title.map((row) => (

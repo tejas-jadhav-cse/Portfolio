@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site } from "@/content";
+import { NameTag } from "./RoleCursor";
 
 /** The Cook, where the Cook should be. Poke the pot to look inside. */
 export function Kitchen({ className = "" }: { className?: string }) {
@@ -51,11 +52,10 @@ export function Kitchen({ className = "" }: { className?: string }) {
         <circle cx="76" cy="169" r="8" fill="#FFC531" />
         <rect x="112" y="161" width="48" height="15" rx="4" fill="#7BE4FF" />
       </svg>
-      <span aria-hidden className="cook absolute top-[4%] left-[66%] flex items-start">
-        <svg viewBox="0 0 100 100" className="size-6.5 shrink-0">
-          <path d="M22 12L82 46L54 54L42 84Z" fill="#F4502E" stroke="#fff" strokeWidth="5" strokeLinejoin="round" />
-        </svg>
-        <span className="mt-5 bg-[#F4502E] px-2.5 py-1 text-base font-medium">Cook</span>
+      <span aria-hidden className="cook absolute top-[4%] left-[66%]">
+        <NameTag fill="#F4502E" ink="#0C0C10">
+          Cook
+        </NameTag>
       </span>
     </button>
   );

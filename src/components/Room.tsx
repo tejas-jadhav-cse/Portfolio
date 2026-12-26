@@ -3,7 +3,7 @@
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { site } from "@/content";
-import { interrupt } from "./Interrupt";
+import { INTERRUPT_CLOSED, interrupt } from "./Interrupt";
 
 const tones = ["#F4502E", "#5B3DF5", "#FFC531", "#17C964", "#FF5FA8", "#3D8BFF"];
 const INK = "#0C0C10";
@@ -16,7 +16,10 @@ function dice(seed: number) {
   };
 }
 
+type Clear = { x: number; y: number; w: number; h: number; top: number };
+
 type Crowd = {
+  clear: Clear | null; // the space around the words
   step: number;
   x: Float32Array; // where each person sits
   y: Float32Array;
@@ -36,6 +39,7 @@ function seat(width: number, height: number, words: DOMRect | null, people: numb
     y: words.top + words.height / 2,
     w: words.width / 2 + 44,
     h: words.height / 2 + 40,
+    top: words.top,
   };
   const free = (x: number, y: number) => !clear || ((x - clear.x) / clear.w) ** 4 + ((y - clear.y) / clear.h) ** 4 > 1;
   const fill = (step: number) => {
@@ -60,6 +64,7 @@ function seat(width: number, height: number, words: DOMRect | null, people: numb
   while (spots.length / 2 > people) spots.splice(Math.floor((roll() * spots.length) / 2) * 2, 2);
   const make = () => new Float32Array(people);
   const crowd: Crowd = {
+    clear,
     step, x: make(), y: make(), fromX: make(), fromY: make(), wait: make(), size: make(), pushX: make(), pushY: make(),
   };
   for (let i = 0; i < people; i++) {
@@ -75,6 +80,20 @@ function seat(width: number, height: number, words: DOMRect | null, people: numb
   return crowd;
 }
 
+type Walk = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  goal: { x: number; y: number } | null;
+  mode: "wander" | "knock" | "enter" | "rest" | "leave";
+  stops: number;
+  knocks: number;
+  until: number; // resting until
+  squash: number; // 1 right after a bump, fading to 0
+  last: number;
+};
+
 /**
  * One dot for each of the 4,000 people in SECT India. They walk in as you scroll
  * and make way for your pointer. The black one doesn't move: that's me.
@@ -89,7 +108,11 @@ export function Room() {
   const reduced = useReducedMotion();
   const [pokes, setPokes] = useState(0);
   const ripple = useRef(0); // when I was last poked
-  const found = pokes > 0;
+  const [walking, setWalking] = useState(false);
+  const [say, setSay] = useState("");
+  const leaving = useRef(false); // the card is open because of the last poke
+  const walk = useRef<Walk | null>(null);
+  const found = pokes > 0 || walking;
   const { people, title, text } = site.room;
   const line = site.room.found[Math.max(0, pokes - 1)];
 
@@ -129,15 +152,123 @@ export function Room() {
       }
     };
 
+    const quote = (text: string, ms = 2300) => {
+      setSay(text);
+      clearTimeout(hush);
+      hush = setTimeout(() => setSay(""), ms);
+    };
+    let hush: ReturnType<typeof setTimeout>;
+
+    /** One step of the walk: wander, knock on the box with the words, get in, rest, leave. */
+    const stroll = (w: Walk) => {
+      const now = performance.now();
+      const dt = Math.min(0.04, (now - w.last) / 1000);
+      w.last = now;
+      const c = crowd.clear;
+      const lines = site.room;
+      const small = width < 700;
+      const edge = small ? 34 : 60;
+
+      if (w.mode === "rest") {
+        if (now > w.until) {
+          w.mode = "leave";
+          w.goal = { x: width * 0.5, y: Math.max(110, (c ? c.y - c.h : height * 0.3) - 90) };
+          quote(lines.outside[Math.floor(w.knocks / 4) % lines.outside.length]);
+        }
+      } else if (!w.goal) {
+        if (w.mode === "wander" && w.stops % 2 === 1 && c) {
+          w.mode = w.knocks % 4 === 3 ? "enter" : "knock";
+          if (w.mode === "enter") quote(lines.knock[3]);
+          w.goal = w.mode === "enter" ? { x: c.x, y: c.top - 16 } : { x: c.x, y: c.y };
+        } else {
+          w.mode = "wander";
+          w.goal = { x: edge + Math.random() * (width - edge * 2), y: 110 + Math.random() * (height - 190) };
+        }
+      }
+
+      if (w.goal && w.mode !== "rest") {
+        const dx = w.goal.x - w.x;
+        const dy = w.goal.y - w.y;
+        const far = Math.hypot(dx, dy) || 1;
+        const pace = (small ? 105 : 185) * Math.min(1, far / 60 + 0.25);
+        w.vx += ((dx / far) * pace + Math.sin(now / 260) * 26 - w.vx) * 0.07;
+        w.vy += ((dy / far) * pace + Math.cos(now / 310) * 26 - w.vy) * 0.07;
+        w.x += w.vx * dt;
+        w.y += w.vy * dt;
+
+        const inside = c ? ((w.x - c.x) / c.w) ** 4 + ((w.y - c.y) / c.h) ** 4 : 9;
+        if (c && inside < 1 && (w.mode === "knock" || w.mode === "wander")) {
+          // Boing. Slide back out along the way in
+          const k = 1.02 / inside ** 0.25;
+          w.x = c.x + (w.x - c.x) * k;
+          w.y = c.y + (w.y - c.y) * k;
+          if (w.mode === "knock") {
+            w.squash = 1;
+            quote(lines.knock[w.knocks % 4]);
+            w.knocks++;
+            w.vx *= -1.5;
+            w.vy *= -1.5;
+            w.mode = "wander";
+            w.stops++;
+          }
+          w.goal = null;
+        } else if (far < 16) {
+          if (w.mode === "enter") {
+            w.mode = "rest";
+            w.until = now + 3600;
+            w.knocks++;
+            w.squash = 1;
+            quote(lines.inside, 3400);
+          } else {
+            w.mode = "wander";
+            w.stops++;
+          }
+          w.goal = null;
+        }
+      }
+      w.squash *= 0.93;
+      w.x = Math.max(edge, Math.min(width - edge, w.x));
+      w.y = Math.max(90, Math.min(height - 50, w.y));
+
+      const el = me.current;
+      const face = el?.querySelector("svg");
+      if (!el || !face) return;
+      el.style.transform = `translate3d(${w.x - crowd.x[mine]}px, ${w.y - crowd.y[mine]}px, 0)`;
+      const hop = w.mode === "rest" ? Math.abs(Math.sin(now / 240)) * -7 : 0;
+      face.style.transform = `translateY(${hop}px) rotate(${w.vx * 0.09}deg) scale(${1 + w.squash * 0.28}, ${1 - w.squash * 0.28})`;
+      // Keep the speech bubble on screen
+      const half = 118;
+      const shift = Math.max(0, half + 8 - w.x) + Math.min(0, width - half - 8 - w.x);
+      el.style.setProperty("--shift", `${shift}px`);
+    };
+
+    const setOff = () => {
+      if (!leaving.current) return;
+      leaving.current = false;
+      if (reduced) return;
+      walk.current = {
+        x: crowd.x[mine], y: crowd.y[mine], vx: 0, vy: 0, goal: null, mode: "wander", stops: 0, knocks: 0, until: 0, squash: 1, last: performance.now(),
+      };
+      setWalking(true);
+      quote(site.room.free, 2600);
+      ask();
+    };
+    window.addEventListener(INTERRUPT_CLOSED, setOff);
+
     const draw = () => {
       frame = 0;
       const box = area.getBoundingClientRect();
       // 0 when the section peeks in at the bottom, 1 once it fills the screen
       const arrived = reduced ? 1 : Math.min(1, Math.max(0, (window.innerHeight - box.top) / (window.innerHeight * 0.95)));
-      const p = reduced ? null : pointer.current;
+      const w = walk.current;
+      if (w) stroll(w);
+      const mx = w ? w.x : crowd.x[mine];
+      const my = w ? w.y : crowd.y[mine];
+      // Everybody makes way for the visitor, and for me when I walk about
+      const pushers = [...(pointer.current && !reduced ? [pointer.current] : []), ...(w ? [{ x: mx, y: my }] : [])];
       const reach = Math.max(70, crowd.step * 7);
       const since = ripple.current ? (performance.now() - ripple.current) / 1000 : 9;
-      let moving = since < 1.6;
+      let moving = since < 1.6 || !!w;
 
       pen.clearRect(0, 0, width, height);
       for (let tone = 0; tone < tones.length; tone++) {
@@ -153,20 +284,20 @@ export function Room() {
 
           let wantX = 0;
           let wantY = 0;
-          if (p) {
+          for (const p of pushers) {
             const dx = crowd.x[i] - p.x;
             const dy = crowd.y[i] - p.y;
             const far = Math.hypot(dx, dy);
             if (far < reach && far > 0) {
               const push = (1 - far / reach) ** 2 * reach * 0.5;
-              wantX = (dx / far) * push;
-              wantY = (dy / far) * push;
+              wantX += (dx / far) * push;
+              wantY += (dy / far) * push;
             }
           }
           // A poke sends a happy wave through the room
           if (since < 1.6) {
-            const dx = crowd.x[i] - crowd.x[mine];
-            const dy = crowd.y[i] - crowd.y[mine];
+            const dx = crowd.x[i] - mx;
+            const dy = crowd.y[i] - my;
             const far = Math.hypot(dx, dy) || 1;
             const wave = Math.max(0, 1 - Math.abs(far - since * 900) / 110) * crowd.step * 1.1;
             wantX += (dx / far) * wave;
@@ -186,7 +317,7 @@ export function Room() {
       pen.fillStyle = INK;
       pen.globalAlpha = Math.max(0, (arrived - 0.75) * 4);
       pen.beginPath();
-      pen.arc(crowd.x[mine], crowd.y[mine], crowd.step * 0.46, 0, 6.283);
+      pen.arc(mx, my, crowd.step * 0.46, 0, 6.283);
       pen.fill();
       pen.globalAlpha = 1;
 
@@ -217,6 +348,8 @@ export function Room() {
     window.addEventListener("scroll", ask, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(hush);
+      window.removeEventListener(INTERRUPT_CLOSED, setOff);
       watcher.disconnect();
       resizer.disconnect();
       window.removeEventListener("scroll", ask);
@@ -253,10 +386,17 @@ export function Room() {
       <button
         ref={me}
         type="button"
-        aria-label={found ? `Tejas, the black dot, says: ${line}` : "That’s me, the black dot. Poke me"}
+        aria-label={walking ? "Tejas, the black dot, out for a walk. Poke me" : found ? `Tejas, the black dot, says: ${line}` : "That’s me, the black dot. Poke me"}
         data-cursor={found ? "Again!" : "Boop"}
         onClick={() => {
+          if (walking) {
+            const { pokes: replies } = site.room;
+            if (walk.current) walk.current.squash = 1;
+            ripple.current = performance.now();
+            return setSay(replies[Math.floor(Math.random() * replies.length)]);
+          }
           if (pokes >= site.room.found.length) {
+            leaving.current = true;
             interrupt();
             return setPokes(0);
           }
@@ -284,15 +424,28 @@ export function Room() {
           </g>
         </svg>
         <span aria-hidden className={`absolute size-7 rounded-full border-2 border-ink ${found ? "hidden" : "ping-hint"}`} />
-        <span
-          key={pokes}
-          aria-hidden
-          className={`absolute right-1/2 bottom-[115%] rounded-3xl rounded-br-md bg-ink px-4 py-2.5 text-left text-base leading-snug text-white sm:right-0 ${
-            found ? "pop w-56 max-sm:translate-x-14" : "w-max opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-          }`}
-        >
-          {found ? line : site.room.hint}
-        </span>
+        {walking ? (
+          say && (
+            <span
+              key={say}
+              aria-hidden
+              style={{ translate: "calc(-50% + var(--shift, 0px)) 0" }}
+              className="pop absolute bottom-[108%] left-1/2 w-max max-w-56 rounded-3xl bg-ink px-4 py-2 text-center text-base leading-snug text-white"
+            >
+              {say}
+            </span>
+          )
+        ) : (
+          <span
+            key={pokes}
+            aria-hidden
+            className={`absolute right-1/2 bottom-[115%] rounded-3xl rounded-br-md bg-ink px-4 py-2.5 text-left text-base leading-snug text-white sm:right-0 ${
+              found ? "pop w-56 max-sm:translate-x-14" : "w-max opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+            }`}
+          >
+            {found ? line : site.room.hint}
+          </span>
+        )}
       </button>
     </section>
   );

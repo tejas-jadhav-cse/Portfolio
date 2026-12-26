@@ -7,10 +7,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { site } from "@/content";
 import { mailTo, whatsappHref } from "@/lib/links";
-import { Avatar } from "./Avatar";
+import { Face } from "./Stickers";
 import { Arrow, Icon, type IconName } from "./Icon";
 
 const OPEN = "interrupt";
+/** Fired when the card closes, however it was closed. */
+export const INTERRUPT_CLOSED = "interrupt-closed";
 
 export const interrupt = () => window.dispatchEvent(new Event(OPEN));
 
@@ -75,7 +77,10 @@ export function InterruptDialog() {
   return (
     <dialog
       ref={dialog}
-      onClose={() => setOpen(false)}
+      onClose={() => {
+        setOpen(false);
+        window.dispatchEvent(new Event(INTERRUPT_CLOSED));
+      }}
       onClick={(event) => event.target === event.currentTarget && setOpen(false)}
       aria-labelledby="interrupt-title"
       data-lenis-prevent
@@ -89,8 +94,8 @@ export function InterruptDialog() {
             transition={{ type: "spring", stiffness: 260, damping: 24 }}
             className="relative mt-12 flow-root rounded-[2rem] bg-white p-3 pt-0 shadow-soft"
           >
-            <div className="listening mx-auto -mt-14 w-fit rounded-full border-[6px] border-white">
-              <Avatar className="size-28" />
+            <div className="listening mx-auto -mt-16 w-fit">
+              <Face className="w-27" />
             </div>
             <h2 id="interrupt-title" className="mt-3 text-center text-[2rem] leading-none tracking-[-0.055em]">
               Go on. I’m listening.

@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </span>
         </div>
         <noscript>
-          <style>{`[data-reveal],[data-sticker]{opacity:1!important;transform:none!important}[data-curtain]{display:none}.word{opacity:1!important;transform:none!important}.bubble .bubble-text,.chat-caption-wait{opacity:1!important;transform:none!important}.bubble-dots{display:none!important}`}</style>
+          <style>{`[data-reveal],[data-sticker]{opacity:1!important;transform:none!important}[data-curtain]{display:none}[data-el]{translate:none!important;rotate:none!important}.word{opacity:1!important;transform:none!important}.bubble .bubble-text,.chat-caption-wait{opacity:1!important;transform:none!important}.bubble-dots{display:none!important}`}</style>
         </noscript>
         <a
           href="#main"

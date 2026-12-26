@@ -267,10 +267,6 @@ html[data-intro] .intro {
 }
 
 /* Me: the headphones come off when somebody is about to talk */
-.eyes {
-  transition: transform 0.18s ease-out;
-}
-.brows,
 .phones {
   transition:
     transform 0.55s var(--ease-soft),
@@ -281,16 +277,13 @@ html[data-intro] .intro {
 }
 @keyframes phones-off {
   to {
-    transform: translate(8px, -30px) rotate(14deg);
+    transform: translate(60px, -230px) rotate(16deg);
     opacity: 0;
   }
 }
 .listening-area:has([data-ask]:is(:hover, :focus-visible)) .phones {
-  transform: translate(8px, -26px) rotate(14deg);
+  transform: translate(60px, -200px) rotate(16deg);
   opacity: 0;
-}
-.listening-area:has([data-ask]:is(:hover, :focus-visible)) .brows {
-  transform: translateY(-3px);
 }
 .interrupt::backdrop {
   background: rgb(12 12 16 / 0.45);
@@ -378,7 +371,7 @@ html[data-intro] .intro {
   html:not([data-tool="inspect"], [data-tool="note"]) body,
   html:not([data-tool="inspect"], [data-tool="note"]) body :not(input, textarea, select) {
     cursor:
-      url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M22%2012L82%2046L54%2054L42%2084Z%22%20fill%3D%22%23FF5FA8%22%20stroke%3D%22%230C0C10%22%20stroke-width%3D%226%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 6 4,
+      url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2222%22%20height%3D%2222%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M14%208L86%2044L54%2054L42%2088Z%22%20fill%3D%22%230C0C10%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2,
       auto;
   }
 }
@@ -494,16 +487,11 @@ html[data-intro] .intro {
 }
 
 /* Cheers */
+/* One slow clink, then a long quiet sip */
 .coffee-cup,
 .coffee-text,
-.coffee-cheers,
-.coffee-spark {
-  animation-duration: 4s;
-  animation-iteration-count: infinite;
-  animation-timing-function: ease-in-out;
-}
-.coffee:hover :is(.coffee-cup, .coffee-text, .coffee-cheers, .coffee-spark) {
-  animation-duration: 1.6s;
+.coffee-cheers {
+  animation: 11s cubic-bezier(0.45, 0, 0.3, 1) infinite;
 }
 .coffee-cup {
   transform-origin: 50% 100%;
@@ -516,64 +504,125 @@ html[data-intro] .intro {
 .coffee-cheers {
   animation-name: cheers;
 }
-.coffee-spark {
-  animation-name: spark;
-}
 @keyframes clink {
   0%,
-  56%,
+  22%,
   100% {
     transform: none;
   }
-  24% {
-    transform: translateX(12px) rotate(16deg);
+  6% {
+    transform: translateX(9px) rotate(11deg);
   }
-  32% {
-    transform: translateX(-15px) rotate(-15deg);
+  11% {
+    transform: translateX(-14px) rotate(-12deg);
   }
-  42% {
-    transform: translateX(3px) rotate(5deg);
+  16% {
+    transform: translateX(3px) rotate(4deg);
   }
 }
 @keyframes clinked {
   0%,
-  31%,
-  54%,
+  10.4%,
+  20%,
   100% {
     transform: none;
   }
-  35% {
-    transform: translateX(-10px) rotate(-1.4deg);
+  12.5% {
+    transform: translateX(-6px) rotate(-0.7deg);
   }
-  44% {
-    transform: translateX(3px) rotate(0.5deg);
+  16% {
+    transform: translateX(1.5px) rotate(0.2deg);
   }
 }
 @keyframes cheers {
   0%,
-  31%,
-  80%,
+  10%,
+  34%,
   100% {
-    transform: scale(0.4) rotate(-20deg);
+    transform: translateY(8px) scale(0.7) rotate(-14deg);
     opacity: 0;
   }
-  38%,
-  70% {
-    transform: rotate(-8deg);
+  14%,
+  28% {
+    transform: rotate(-6deg);
     opacity: 1;
   }
 }
-@keyframes spark {
-  0%,
-  31%,
-  48%,
-  100% {
-    transform: scale(0.2);
-    opacity: 0;
+
+/* The page opens a little crooked; the Designer adds .even as each piece is fixed */
+@media (prefers-reduced-motion: no-preference) {
+  [data-board]:not([data-tidy]) [data-el="headline"]:not(.even) {
+    translate: -12px 8px;
+    rotate: -2deg;
   }
-  35% {
-    transform: scale(1.1);
-    opacity: 1;
+  [data-board]:not([data-tidy]) [data-el="badge"]:not(.even) {
+    translate: 16px 4px;
+    rotate: 4deg;
+  }
+  [data-board]:not([data-tidy]) [data-el="intro"]:not(.even) {
+    translate: 14px 3px;
+    rotate: 1deg;
+  }
+  [data-board]:not([data-tidy]) [data-el="button"]:not(.even) {
+    translate: -4px 7px;
+    rotate: -5deg;
+  }
+  body:has([data-board]:not([data-tidy])) [data-el="tabs"]:not(.even) {
+    translate: 9px 3px;
+    rotate: 1.6deg;
+  }
+}
+
+[data-el="tabs"] {
+  transition:
+    translate 0.5s var(--ease-soft),
+    rotate 0.5s var(--ease-soft);
+}
+
+/* My stickers */
+.headline-face {
+  animation: face-pop 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  animation-delay: calc(var(--intro, 0s) + 0.55s);
+}
+.headline-face img {
+  transform-origin: 50% 90%;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.headline-face:hover img {
+  transform: translateY(-9%) rotate(-9deg) scale(1.12);
+}
+@keyframes face-pop {
+  from {
+    transform: translateY(70%) scale(0) rotate(40deg);
+  }
+}
+.think-nod {
+  transform-origin: 50% 100%;
+  animation: nod 5s ease-in-out infinite;
+}
+@keyframes nod {
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.garba-ring {
+  transform-box: view-box;
+  transform-origin: 200px 120px;
+  animation: garba 7s ease-in-out infinite;
+}
+.garba-back {
+  animation-direction: reverse;
+}
+.group:hover .garba-ring {
+  animation-duration: 2.4s;
+}
+@keyframes garba {
+  0%,
+  100% {
+    transform: rotate(-9deg) scale(0.97);
+  }
+  50% {
+    transform: rotate(9deg) scale(1.03);
   }
 }
 
@@ -713,19 +762,6 @@ html[data-intro] .intro {
 .underline-grow:hover::after {
   transform: scaleX(1);
   transform-origin: left;
-}
-.wobble {
-  animation: wobble 5s ease-in-out infinite;
-  transform-origin: 50% 90%;
-}
-@keyframes wobble {
-  0%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(3deg);
-  }
 }
 
 /* Inspect mode outlines the structure of the page */

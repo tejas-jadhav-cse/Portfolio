@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { Avatar } from "@/components/Avatar";
 import { Composer } from "@/components/Composer";
 import { Arrow, Icon, type IconName } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
+import { Face } from "@/components/Stickers";
 import { RisingWords } from "@/components/RisingWords";
 import { site } from "@/content";
 import { emailHref, whatsappHref } from "@/lib/links";
@@ -30,7 +30,7 @@ export default function Contact() {
     <div className="listening-area mx-auto max-w-[73.75rem] px-5 pt-32 pb-28 sm:px-7 sm:pt-36">
       <header className="text-center">
         <div className="rise mx-auto w-fit">
-          <Avatar />
+          <Face />
         </div>
         <h1 className="display mt-7">
           {site.contactTitle.map((row, i) => (

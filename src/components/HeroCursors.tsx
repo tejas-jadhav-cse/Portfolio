@@ -39,7 +39,7 @@ function AtWork({ role, delay }: { role: RoleName; delay: number }) {
   );
 }
 
-/** The Host opens the door and the Closer counts the money. */
+/** The Host opens the door and the God of Sales counts the money. */
 export function HeroCursors() {
   return (
     <div aria-hidden className="group pointer-events-none absolute inset-0 hidden xl:block">
@@ -47,7 +47,7 @@ export function HeroCursors() {
         <AtWork role="Host" delay={1} />
       </Lean>
       <Lean depth={20} className="bottom-[14%] left-[6%]">
-        <AtWork role="Closer" delay={1.15} />
+        <AtWork role="God of Sales" delay={1.15} />
       </Lean>
     </div>
   );

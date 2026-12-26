@@ -5,7 +5,7 @@
  */
 import type { IconName } from "@/components/Icon";
 
-export type ArtName = "ticket" | "crowd" | "interviews" | "score" | "seats";
+export type ArtName = "ticket" | "crowd" | "interviews" | "score" | "seats" | "garba";
 
 export type Project = {
   slug: string; // the page address: /works/<slug>
@@ -57,16 +57,34 @@ export const site = {
 
   // The Designer on the first screen: what to pick up, how far to move it
   // [right, down, size], the label while it moves and what they say about it
-  designer: [
-    { on: "headline", move: [26, -12, 1.05], note: "Tracking −5.5%", says: "bigger. no, cuter." },
-    { on: "intro", move: [-30, 6, 1], note: "Gap 24", says: "a little to the left..." },
-    { on: "button", move: [0, -10, 1.16], note: "Radius 999", says: "please click me" },
-    { on: "tabs", move: [22, 6, 1], note: "Auto layout, 6", says: "wait, who moved this?" },
-    { on: "badge", move: [0, -8, 1.12], note: "Hug, 12", says: "aww. ship it." },
-  ] as { on: string; move: [number, number, number]; note: string; says: string }[],
+  // The page opens slightly crooked and the Designer straightens these, in this order
+  designer: {
+    arrives: "who left it like this?",
+    fixes: [
+      { on: "headline", note: "Rotate 0°", says: "nope. straighten up." },
+      { on: "badge", note: "Align centre", says: "you too, buddy" },
+      { on: "intro", note: "X 0", says: "a little to the left..." },
+      { on: "button", note: "Rotate 0°", says: "please click me" },
+      { on: "tabs", note: "Auto layout, 6", says: "aaand you" },
+    ],
+    done: "pixel perfect. chai break.",
+  },
+  // My face in the headline
+  headlineSays: ["Shh.", "Hi. That’s my nose.", "Okay, one more.", "We’re friends now."],
+  nashik: { word: "Nashik", says: "Grapes, ghats and me. In that order." },
+  thinking: {
+    questions: [
+      "Biryani or pizza? Careful.",
+      "What did you build that nobody noticed?",
+      "Who opened a door for you?",
+      "Which tab have you not closed since March?",
+      "What’s your half-finished idea?",
+      "Do you share chocolate? Be honest.",
+    ],
+  },
   atWork: {
     Host: { icon: "door", says: "come in, come in" },
-    Closer: { icon: "coin", says: "₹8 lakh. ka-ching." },
+    "God of Sales": { icon: "coin", says: "₹8 lakh. ka-ching." },
   } as { [role: string]: { icon: IconName; says: string } },
   kitchen: ["Five more minutes.", "Hey! No peeking.", "Biryani first. Bugs later.", "Okay, one spoon.", "You’re staying for dinner, right?"],
 
@@ -78,7 +96,7 @@ export const site = {
     { page: "/", at: 0.2, icon: "pot", tint: "#FFE9D6", title: "Your idea is getting cold", text: "Send it before it goes soggy." },
     { page: "/", at: 0.52, icon: "heart", tint: "#FFE1EC", title: "We need to talk", text: "You’ve been scrolling for a while and still no hi?" },
     { page: "/about", at: 0.35, icon: "smile", tint: "#FFF1C2", title: "This is getting serious", text: "You already know my CGPA. I don’t even know your name." },
-    { page: "/works", at: 0.45, icon: "coin", tint: "#DDF7E5", title: "One seat left: number six", text: "Yours has a cushion. Just saying." },
+    { page: "/works", at: 0.45, icon: "coin", tint: "#DDF7E5", title: "One seat left: number seven", text: "Yours has a cushion. Just saying." },
   ] as { page: string; at: number; icon: IconName; tint: string; title: string; text: string }[],
 
   places: [
@@ -135,6 +153,80 @@ export const site = {
     photo: { image: "/moments/nasa-hackathon.webp", alt: "Teams and mentors around a long table at NASA Hacks, Sandip University" },
   },
 
+  // The SUNHacks story on Home
+  sunhacks: {
+    title: ["48 hours left.", "No prize money."],
+    beats: [
+      { when: "Two days before the finale", text: "The prize money hasn’t arrived. Sponsors are late. The participants already know. Lovely." },
+      { when: "Me, two years ago", text: "Would have cried in the server room." },
+      { when: "Me, this time", text: "Stood still. Watched the chaos. Saw the pattern." },
+      { when: "The end", text: "Full stage. Giant cheques. Nobody looking at the same camera." },
+    ],
+    book: {
+      title: "How to survive a hackathon",
+      sub: "Notes from 16 of them",
+      tag: "Never opened",
+      hint: "I wrote this. Go on, try to open it.",
+      inside: "Page 1: ask “what next?” before “whose fault?”",
+      replies: ["Nope. Every event deserves fresh instinct.", "I said what I said.", "It bites.", "Fine, you saw page one. Tell no one."],
+    },
+    loopTitle: "How I actually got better",
+    loop: [
+      { name: "Execute", line: "Say yes. Panic later." },
+      { name: "Collapse", line: "A vendor vanishes. There’s always one." },
+      { name: "Reflect", line: "What broke, what saved us, what we almost missed. All of it, written down." },
+      { name: "Improve", line: "Go premium where people look. Negotiate where they don’t." },
+      { name: "Repeat", line: "16+ hackathons later, still saying yes." },
+    ],
+    last: "Coding taught me logic. Events taught me everything else.",
+  },
+
+  // The Garba Ni Raat story on Home
+  garba: {
+    title: ["Six months of work.", "One night of garba."],
+    text: "I gave half a year to one night. I came in from tech and left with a degree in sales, marketing and the real world. No certificate. Sore feet.",
+    clack: ["clack!", "tak!", "one more round!"],
+    numbers: [
+      { prefix: "", value: 5000, suffix: "+", label: "people, dancing", color: "#FFC531" },
+      { prefix: "₹", value: 12, suffix: " lakh+", label: "in sales", color: "#FFB3D1" },
+      { prefix: "", value: 6, suffix: " months", label: "of my life", color: "#CDBFFF" },
+    ],
+    jobsTitle: "A city-size festival. My to-do list:",
+    jobs: [
+      { name: "Pitch", line: "Walked into brands with a deck and a smile. AU Small Finance Bank walked in with us." },
+      { name: "Price", line: "Learnt to say the number, then stay quiet. My best skill, finally useful." },
+      { name: "MoU", line: "Read every line twice. Yes, the small ones too." },
+      { name: "Sales on the ground", line: "₹12 lakh+ in sales. Many strangers, one ticket at a time." },
+      { name: "Marketing", line: "Made a whole city feel like it was missing out." },
+      { name: "Tech", line: "The easy part, for once." },
+      { name: "Event day", line: "Stood at the door. Kept the list. Everyone else kept the beat." },
+    ],
+  },
+
+  // Books and apps on About
+  rabbitHoles: {
+    shelf: {
+      title: "Books I fall into",
+      // Swap these topics for real titles whenever you like
+      books: [
+        { name: "Politics", color: "#F4502E", ink: "#fff", tall: 96, line: "Politics. Plot twists every five years, on schedule." },
+        { name: "Economics", color: "#17C964", ink: "#0C0C10", tall: 82, line: "Economics. Mostly to find out where my money went." },
+        { name: "Psychology", color: "#7C3AED", ink: "#fff", tall: 100, line: "Psychology. Why people do things. Research for every pitch." },
+        { name: "History", color: "#6B3A1E", ink: "#fff", tall: 88, line: "History. The original “previously on...”" },
+        { name: "Design", color: "#FFC531", ink: "#0C0C10", tall: 76, line: "Design. I read these and then stare at doors." },
+        { name: "Space", color: "#2B2833", ink: "#fff", tall: 92, line: "Space. For perspective, and for the aliens." },
+      ],
+    },
+    apps: {
+      title: "Apps I should close",
+      list: [
+        { name: "LinkedIn", color: "#0A66C2", line: "I came for one post. That was two hours ago." },
+        { name: "Pinterest", color: "#D3122B", line: "I have a board for a house I don’t own." },
+        { name: "Substack", color: "#C2410C", line: "Smart strangers in my inbox. The good kind of spam." },
+      ],
+    },
+  },
+
   moments: {
     event: {
       image: "/moments/nasa-mentor.webp",
@@ -149,10 +241,10 @@ export const site = {
   },
 
   numbers: [
-    { prefix: "", value: 20, suffix: "+", label: "Events hosted" },
-    { prefix: "₹", value: 8, suffix: "L", label: "Sponsorship raised" },
-    { prefix: "", value: 4000, suffix: "+", label: "In SECT India" },
-    { prefix: "", value: 30, suffix: "+", label: "User interviews" },
+    { prefix: "", value: 20, suffix: "+", label: "Events hosted", by: "Host", fill: "#17C964", ink: "#0C0C10" },
+    { prefix: "₹", value: 8, suffix: "L", label: "Sponsorship raised", by: "God of Sales", fill: "#FFC531", ink: "#0C0C10" },
+    { prefix: "", value: 4000, suffix: "+", label: "In SECT India", by: "Founder", fill: "#FF8FC0", ink: "#0C0C10" },
+    { prefix: "", value: 30, suffix: "+", label: "User interviews", by: "Designer", fill: "#5B3DF5", ink: "#fff" },
   ],
 
   review: {
@@ -178,6 +270,12 @@ export const site = {
       "Do that again and we’re officially friends.",
       "Okay, friend. Tell me everything.",
     ],
+    // After the card closes, the dot goes for a walk
+    free: "wait... I can move??",
+    knock: ["knock knock. lemme in.", "is this the VIP area?", "bro I’m literally the main character", "one sec, sucking my tummy in..."],
+    inside: "made it. cozy in here, bestie.",
+    outside: ["ok touching grass now", "excuse me, coming through", "4,000 people and zero personal space"],
+    pokes: ["heyyy", "hehe stop", "no cap, that tickled", "you + me = besties"],
   },
 
   hobbies: [
@@ -231,12 +329,12 @@ export const site = {
   goodbye: {
     home: { title: ["Got something", "half finished?"], text: "I like it at that stage. Bring it before it goes soggy." },
     about: { title: ["Any questions?"], text: "I have a few for you too. Mostly about your favourite biryani." },
-    works: { title: ["Want to be the sixth?"], text: "Tell me the problem. Skip the deck. Keep the gossip." },
+    works: { title: ["Want to be the seventh?"], text: "Tell me the problem. Skip the deck. Keep the gossip." },
   },
   contactTitle: ["Your turn.", "I’m listening."],
   contactText: "I don’t bite. Unless it’s chocolate.",
   signOff: "Made in Nashik, after dinner.",
-  coffee: { wrong: "right", right: "wrong.", instead: "Don’t take the code. Take a coffee with me.", cheers: "Cheers!" },
+  coffee: { wrong: "right", right: ["wrong.", "cat.", "chai.", "me? No."], instead: "Don’t take the code. Take a coffee with me.", cheers: "Cheers!" },
 
   // ---------- About ----------
   photo: "/me.webp",
@@ -244,7 +342,7 @@ export const site = {
   hats: [
     { icon: "cursor", label: "Product design" },
     { icon: "laptop", label: "Full stack" },
-    { icon: "coin", label: "Sponsorship" },
+    { icon: "coin", label: "God of Sales" },
     { icon: "mic", label: "Events" },
     { icon: "lock", label: "Security" },
     { icon: "headphones", label: "Listening" },
@@ -427,7 +525,7 @@ export const site = {
       items: ["Hackathons", "Communities", "Mentoring", "Judging", "Leading teams"],
     },
     {
-      part: "Closer",
+      part: "God of Sales",
       color: "#FFE9D6",
       ink: "#9A3D00",
       items: ["Sponsorships", "Pitching", "Pricing", "MoUs", "Staying after “no”"],
@@ -493,6 +591,15 @@ export const site = {
       period: "2024 to now",
       text: "Hackathons, a Garba festival, talks. One seat in the picture is black. That one is mine, and I am never in it.",
       points: ["20+ in-person events", "₹8 lakh in sponsorships", "I do the pitch, the price and the MoU"],
+    },
+    {
+      id: "garba-ni-raat",
+      art: "garba",
+      name: "Garba Ni Raat",
+      tint: "#FFE3C9",
+      period: "October 2026, after six months of work",
+      text: "A city-size cultural festival in Nashik, end to end. The pitch, the price, the tickets, the tech and the door.",
+      points: ["5,000+ people in one night", "₹12 lakh+ in sales", "Sponsors like AU Small Finance Bank"],
     },
   ] as {
     id: string;

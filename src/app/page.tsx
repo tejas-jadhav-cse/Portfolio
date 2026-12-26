@@ -3,8 +3,8 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Art } from "@/components/Art";
 import { Chat } from "@/components/Chat";
-import { CountUp } from "@/components/CountUp";
 import { DesignBoard } from "@/components/DesignBoard";
+import { GarbaStory, SunhacksStory } from "@/components/EventStories";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Goodbye } from "@/components/Goodbye";
 import { HeroActions } from "@/components/HeroActions";
@@ -15,14 +15,15 @@ import { Kitchen } from "@/components/Kitchen";
 import { Lab } from "@/components/Lab";
 import { Marquee } from "@/components/Marquee";
 import { NasaStory } from "@/components/NasaStory";
+import { Numbers } from "@/components/Numbers";
 import { Photo } from "@/components/Photo";
 import { PhotoStrip } from "@/components/PhotoStrip";
 import { PillButton } from "@/components/PillButton";
 import { ProjectDeck } from "@/components/ProjectDeck";
 import { Reveal } from "@/components/Reveal";
 import { RisingWords } from "@/components/RisingWords";
-import { RoleCursor, type RoleName } from "@/components/RoleCursor";
 import { Room } from "@/components/Room";
+import { HeadlineFace, Nashik } from "@/components/Stickers";
 import { Statement } from "@/components/Statement";
 import { site } from "@/content";
 
@@ -39,13 +40,6 @@ const hands = [
   "font-bold tracking-[-0.08em]",
   "font-light",
   "font-semibold tracking-[0.04em]",
-];
-
-const roles: { role: RoleName; at: string }[] = [
-  { role: "Designer", at: "left-[4%] top-24" },
-  { role: "Host", at: "left-[56%] top-26" },
-  { role: "Closer", at: "left-0 top-[16.4rem]" },
-  { role: "Cook", at: "left-1/2 top-[17rem]" },
 ];
 
 function Caption({ text, className }: { text: string[]; className: string }) {
@@ -68,14 +62,19 @@ export default function Home() {
         <DesignBoard>
           <HeroCursors />
           <div data-el="badge" className="rise relative mb-6 sm:mb-8">
-            <Eyebrow from="mic" to="pot">{`${site.name}, ${site.city}`}</Eyebrow>
+            <Eyebrow from="mic" to="pot">
+              {site.name}, <Nashik />
+            </Eyebrow>
           </div>
           <h1 data-el="headline" className="hero-title relative">
-            {site.headline.map((row, i) => (
-              <span key={row} className="block">
-                <RisingWords text={row} start={0.08 + i * 0.16} />
-              </span>
-            ))}
+            <span className="block">
+              <RisingWords text={site.headline[0].split(" ")[0]} start={0.08} />
+              <HeadlineFace />{" "}
+              <RisingWords text={site.headline[0].split(" ").slice(1).join(" ")} start={0.16} />
+            </span>
+            <span className="block">
+              <RisingWords text={site.headline[1]} start={0.24} />
+            </span>
           </h1>
           <p data-el="intro" className="rise relative mt-6 max-w-[31em] text-xl leading-[1.32] tracking-[-0.045em] sm:text-[1.375rem]" style={delay(0.45)}>
             {site.intro}
@@ -126,27 +125,13 @@ export default function Home() {
           <Eyebrow from="smile" to="coin">
             Counted twice
           </Eyebrow>
-          <div className="relative mt-11 min-h-[20.5rem]">
-            <dl className="grid grid-cols-2 gap-x-3 gap-y-[5.5rem]">
-              {site.numbers.map((n) => (
-                <div key={n.label} className="flex flex-col-reverse">
-                  <dt className="mt-2 tracking-[-0.04em]">{n.label}</dt>
-                  <dd className="text-[3.125rem] leading-none font-bold tracking-[-0.05em] tabular-nums">
-                    {n.prefix}
-                    <CountUp value={n.value} />
-                    {n.suffix}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            {roles.map(({ role, at }, i) => (
-              <RoleCursor key={role} role={role} className={at} delay={0.2 + i * 0.15} />
-            ))}
-          </div>
+          <Numbers />
         </div>
       </section>
 
       <NasaStory />
+      <SunhacksStory />
+      <GarbaStory />
 
       {/* My favourite review */}
       <section className={`${wrap} pt-36 text-center`}>

@@ -190,12 +190,48 @@ function Seats() {
   );
 }
 
+/** Three rings of dancers. Hover and the music speeds up. */
+function Garba() {
+  return (
+    <Frame fill="#FF7A1A">
+      {[34, 66, 98].map((radius, ring) => (
+        <motion.g
+          key={radius}
+          variants={{ hidden: { scale: 0, opacity: 0 }, show: { scale: 1, opacity: 1 } }}
+          transition={{ ...bouncy, delay: ring * 0.14 }}
+          style={{ transformBox: "view-box", transformOrigin: "200px 120px" }}
+        >
+          <g className={ring % 2 ? "garba-ring garba-back" : "garba-ring"}>
+            {Array.from({ length: 8 + ring * 6 }, (_, i, all = 8 + ring * 6) => {
+              const a = (i / all) * Math.PI * 2;
+              return (
+                <circle
+                  key={i}
+                  cx={Math.round(200 + Math.cos(a) * radius * 1.5)}
+                  cy={Math.round(120 + Math.sin(a) * radius)}
+                  r={7 - ring * 0.6}
+                  fill={["#fff", "#FFC531", "#7C3AED", "#FF5FA8"][(i + ring) % 4]}
+                />
+              );
+            })}
+          </g>
+        </motion.g>
+      ))}
+      <g className="group-hover:animate-[beat_0.5s_ease-in-out_infinite] [transform-box:fill-box] [transform-origin:center]">
+        <rect x="194" y="92" width="11" height="56" rx="5" fill="#0C0C10" transform="rotate(32 200 120)" />
+        <rect x="194" y="92" width="11" height="56" rx="5" fill="#fff" transform="rotate(-32 200 120)" />
+      </g>
+    </Frame>
+  );
+}
+
 const art: Record<ArtName, () => ReactNode> = {
   ticket: Ticket,
   crowd: Crowd,
   interviews: Interviews,
   score: Score,
   seats: Seats,
+  garba: Garba,
 };
 
 /** One of the five drawings, in its soft frame. Put it inside a `group` for the hover. */
