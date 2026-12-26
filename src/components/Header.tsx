@@ -19,6 +19,23 @@ const links = [
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+/** My name. The cursor tag says something new each time, and nothing repeats until every line has had a turn. */
+function Name() {
+  const lines = site.nameSays;
+  const [line, setLine] = useState(lines[0]);
+  const waiting = useRef(lines.slice(1));
+  // Picked on the way out, so the next line is ready before the pointer comes back
+  const next = () => {
+    if (!waiting.current.length) waiting.current = lines.filter((l) => l !== line);
+    setLine(waiting.current.splice(Math.floor(Math.random() * waiting.current.length), 1)[0]);
+  };
+  return (
+    <Link href="/" data-cursor={line} onPointerLeave={next} className="flex min-h-11 items-center text-[1.375rem] tracking-[-0.05em]">
+      {site.name}
+    </Link>
+  );
+}
+
 /** Fades a white pill in behind its parent: only opacity changes. */
 function PillBackground({ visible }: { visible: boolean }) {
   return (
@@ -77,9 +94,7 @@ export function Header() {
     <header>
       {/* Name and button sit at the top of the page and scroll away with it */}
       <div className="absolute inset-x-0 top-0 z-30 mx-auto flex h-24 max-w-[81.25rem] items-center justify-between px-5 sm:px-7">
-        <Link href="/" className="flex min-h-11 items-center text-[1.375rem] tracking-[-0.05em]">
-          {site.name}
-        </Link>
+        <Name />
         <InterruptButton className="hidden min-h-12 items-center rounded-full bg-ink px-6.5 text-base tracking-[-0.03em] text-white transition-[scale,background-color] duration-300 ease-soft hover:scale-[1.04] hover:bg-[#2a2933] active:scale-95 md:flex">
           Interrupt me
         </InterruptButton>

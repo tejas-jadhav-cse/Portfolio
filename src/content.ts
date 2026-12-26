@@ -34,6 +34,25 @@ export const site = {
   url: "https://tejasjadhav.design", // your own domain. Leave "" to use the Vercel address.
   accent: "#5B3DF5",
 
+  // ---------- What Google shows (titles up to about 60 letters, descriptions up to about 155) ----------
+  seo: {
+    title: "Tejas Jadhav · Full Stack Developer & Product Designer, Nashik",
+    description:
+      "Portfolio of Tejas Jadhav, full stack developer and product designer in Nashik, India. Founder of SECT India, building ELRON, with five live web projects.",
+    about: {
+      title: "About Tejas Jadhav · Developer, Designer, SECT India Founder",
+      description: "Tejas Jadhav studies computer science at Sandip University, Nashik. Experience, skills, a NASA Hacks Nashik win and founding SECT India (4,000+ members).",
+    },
+    works: {
+      title: "Works by Tejas Jadhav · Web Apps, Websites & Product Design",
+      description: "Projects by Tejas Jadhav: ELRON, SECT India, Udaan Sathi, Sandip Pariksha, HealthyBites, Kalakumbh 2027 and DHRUV, with case studies and live links.",
+    },
+    contact: {
+      title: "Contact Tejas Jadhav · Full Stack Developer in Nashik",
+      description: "Contact Tejas Jadhav by email, WhatsApp or LinkedIn, or book a call, for web development, product design, hackathons and events.",
+    },
+  },
+
   // ---------- Contact ----------
   email: "tejas.jadhav.cse@gmail.com",
   whatsapp: "919356016156", // country code + number, digits only
@@ -86,6 +105,39 @@ export const site = {
     beard: "That’s my beard.",
     chin: "That’s my chin.",
   } satisfies Record<FacePart, string>,
+  // My name in the header, pointed at with a mouse. The first is always first, then the rest in a random order
+  nameSays: [
+    "Hi, it’s me, Tejas 👋",
+    "Tejas. Delivered in 10 minutes 🛵",
+    "Your cart is empty. Add me 🛒",
+    "Hot, fresh and good at CSS 🔥",
+    "Out for delivery: my charm 📦",
+    "Swipe right. I’m responsive 😏",
+    "Serving looks and layouts 💅",
+    "100% Tejas. No added sugar 🍬",
+    "Warning: may cause crushes 💘",
+    "Extra cheese? I am the cheese 🧀",
+    "Limited edition. Only one made ✨",
+    "Rated 5 stars by my mom ⭐",
+    "You had me at hover 🫠",
+    "Careful, contents are hot ☕",
+    "Tap me. I don’t bite 😉",
+    "Other tabs are getting jealous 👀",
+    "Free delivery on first hello 💌",
+    "Made in Nashik. Aged like wine 🍷",
+    "Your type? Mine’s DM Sans 😌",
+    "No onion, no garlic, no bugs 🧅",
+    "Buy one idea, get me free 🎁",
+    "Craving something? Hi 🍕",
+    "Sorry, I’m a full stack snack 🍟",
+    "Zero calories. Full flavour 🌶️",
+    "Hungry? I cook. Lonely? I code 🍳",
+    "I’d never leave you on read 💬",
+    "Is it hot here or just my UI? 🥵",
+    "Butter chicken, but a person 🍗",
+    "Back in stock. Hurry 🏃",
+    "Hover again. I dare you 😈",
+  ],
   nashik: { word: "Nashik", says: "Grapes, ghats and me. In that order.", footerSays: "Best cooked after 9 pm. Like me." },
   thinking: {
     questions: [
@@ -393,6 +445,7 @@ export const site = {
   // ---------- About ----------
   photo: "/me.webp",
   tagline: "Designer, developer, and the person holding the mic",
+  bio: "I’m Tejas Jadhav, a full stack developer and product designer in Nashik, India. I study computer science at Sandip University, founded SECT India, and I’m building ELRON.",
   hats: [
     { icon: "cursor", label: "Product design" },
     { icon: "laptop", label: "Full stack" },

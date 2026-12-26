@@ -19,8 +19,9 @@ const dmSans = DM_Sans({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variab
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${site.name} · ${site.role}`, template: `%s · ${site.name}` },
-  description: `${site.name} is a ${site.role.toLowerCase().replace(/, ([^,]*)$/, " and $1")} from ${site.city}. ${site.intro}`,
+  title: { default: site.seo.title, template: `%s · ${site.name}` },
+  description: site.seo.description,
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   authors: [{ name: site.name }],
   openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
   twitter: { card: "summary_large_image" },

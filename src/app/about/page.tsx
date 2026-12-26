@@ -9,15 +9,17 @@ import { Arrow, Icon } from "@/components/Icon";
 import { Months } from "@/components/Months";
 import { Photo } from "@/components/Photo";
 import { RabbitHoles } from "@/components/RabbitHoles";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { Settings } from "@/components/Settings";
 import { SkillBoard } from "@/components/SkillBoard";
 import { Statement } from "@/components/Statement";
 import { site } from "@/content";
+import { aboutSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: `About ${site.name}: experience, skills, education and small wins.`,
+  title: { absolute: site.seo.about.title },
+  description: site.seo.about.description,
   alternates: { canonical: "/about" },
 };
 
@@ -41,6 +43,7 @@ export default function About() {
 
   return (
     <>
+      <JsonLd graph={aboutSchema} />
       <section className={`${wrap} pt-32 text-center sm:pt-36`}>
         <div className="rise mx-auto size-62.5 overflow-hidden rounded-full bg-[#4b63f0]">
           <Image
@@ -57,6 +60,9 @@ export default function About() {
         </h1>
         <p className="rise mt-2.5 text-[1.3125rem] tracking-[-0.04em] text-muted" style={delay(0.2)}>
           {site.tagline}
+        </p>
+        <p className="rise mx-auto mt-5 max-w-[34em] text-xl leading-[1.38] tracking-[-0.04em]" style={delay(0.22)}>
+          {site.bio}
         </p>
         <ul className="mt-7 flex flex-wrap justify-center gap-2.5">
           {site.hats.map((hat, i) => (

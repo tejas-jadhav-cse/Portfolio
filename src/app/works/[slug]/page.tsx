@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
+import { JsonLd } from "@/components/JsonLd";
 import { PillButton } from "@/components/PillButton";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { Reveal } from "@/components/Reveal";
 import { Strike } from "@/components/Strike";
 import { site } from "@/content";
+import { projectSchema } from "@/lib/schema";
 import { tintOf } from "@/lib/tint";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -21,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = find((await params).slug);
   if (!project) return {};
   return {
-    title: project.name,
-    description: project.description,
+    title: { absolute: `${project.name} · Case Study by ${site.name}` },
+    description: `${project.description} ${project.role} by ${site.name}. ${project.outcome}.`,
     alternates: { canonical: `/works/${project.slug}` },
   };
 }
@@ -36,12 +39,19 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-5xl px-5 pt-32 pb-32 sm:pt-40">
+      <JsonLd graph={projectSchema(project)} />
       <header className="text-center">
         <h1 className="display rise" style={delay(0.08)}>
           {project.name}
         </h1>
         <p className="rise mx-auto mt-6 max-w-[27em] text-xl leading-[1.32] tracking-[-0.045em] sm:text-[1.375rem]" style={delay(0.16)}>
           {project.description}
+        </p>
+        <p className="rise mt-3 text-muted" style={delay(0.18)}>
+          A project by{" "}
+          <Link href="/about" className="text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent">
+            {site.name}
+          </Link>
         </p>
         <dl className="rise mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4" style={delay(0.2)}>
           {[

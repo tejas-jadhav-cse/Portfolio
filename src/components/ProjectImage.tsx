@@ -13,7 +13,7 @@ type Props = {
 };
 
 /** The picture itself: a curtain in the project's colour lifts to reveal it. */
-export function ProjectImage({ project, className, sizes, alt = "", eager }: Props) {
+export function ProjectImage({ project, className, sizes, alt = `Screenshot of ${project.name}`, eager }: Props) {
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-white shadow-soft ${className}`}>
       <div className="absolute inset-0 transition-transform duration-700 ease-soft group-hover:scale-[1.06]">

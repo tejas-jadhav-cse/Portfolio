@@ -4,14 +4,16 @@ import { Art } from "@/components/Art";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Goodbye } from "@/components/Goodbye";
 import { Arrow } from "@/components/Icon";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { RisingWords } from "@/components/RisingWords";
 import { WorksGrid } from "@/components/WorksGrid";
 import { site } from "@/content";
+import { worksSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Works",
-  description: `Six big things and five live projects by ${site.name}: ${site.projects.map((p) => p.name).join(", ")}.`,
+  title: { absolute: site.seo.works.title },
+  description: site.seo.works.description,
   alternates: { canonical: "/works" },
 };
 
@@ -21,10 +23,11 @@ const wrap = "mx-auto max-w-[73.75rem] px-5 sm:px-7";
 export default function Works() {
   return (
     <>
+      <JsonLd graph={worksSchema} />
       <section className={`${wrap} pt-36 text-center sm:pt-40`}>
         <div className="rise">
           <Eyebrow from="laptop" to="coin">
-            Works
+            Works by {site.name}
           </Eyebrow>
         </div>
         <h1 className="display mt-8">

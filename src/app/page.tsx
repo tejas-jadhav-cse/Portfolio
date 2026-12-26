@@ -26,6 +26,8 @@ import { Room } from "@/components/Room";
 import { HeadlineFace, Nashik } from "@/components/Stickers";
 import { Statement } from "@/components/Statement";
 import { site } from "@/content";
+import { JsonLd } from "@/components/JsonLd";
+import { homeSchema } from "@/lib/schema";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -57,6 +59,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd graph={homeSchema} />
       {/* Hello */}
       <div className="flex min-h-[calc(100svh-7rem)] flex-col">
         <DesignBoard>
@@ -67,6 +70,7 @@ export default function Home() {
             </Eyebrow>
           </div>
           <h1 data-el="headline" className="hero-title relative">
+            <span className="sr-only">{site.name}. </span>
             <span className="block">
               <RisingWords text={site.headline[0].split(" ")[0]} start={0.08} />
               <HeadlineFace />{" "}

@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Composer } from "@/components/Composer";
 import { Arrow, Icon, type IconName } from "@/components/Icon";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { Face } from "@/components/Stickers";
 import { RisingWords } from "@/components/RisingWords";
 import { site } from "@/content";
+import { contactSchema } from "@/lib/schema";
 import { emailHref, whatsappHref } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: `Contact ${site.name} by email, WhatsApp, LinkedIn or a call.`,
+  title: { absolute: site.seo.contact.title },
+  description: site.seo.contact.description,
   alternates: { canonical: "/contact" },
 };
 
@@ -28,6 +30,7 @@ const channels: { icon: IconName; label: string; value: string; href: string; ti
 export default function Contact() {
   return (
     <div className="listening-area mx-auto max-w-[73.75rem] px-5 pt-32 pb-28 sm:px-7 sm:pt-36">
+      <JsonLd graph={contactSchema} />
       <header className="text-center">
         <div className="rise mx-auto w-fit">
           <Face />
