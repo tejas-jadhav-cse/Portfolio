@@ -13,14 +13,14 @@ export function Hobbies() {
 
   return (
     <>
-      <div role="group" aria-label="Hobbies" className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2.5 sm:gap-3">
+      <div role="group" aria-label="Hobbies" className="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
         {site.hobbies.map((h, i) => (
           <button
             key={h.name}
             type="button"
             aria-pressed={picked === i}
             onClick={() => setPicked(i)}
-            className="relative min-h-12 rounded-full border border-[#d9d9df] px-5 text-lg transition-[scale] duration-300 ease-soft hover:scale-105 active:scale-95 sm:min-h-13 sm:px-6 sm:text-xl"
+            className="relative flex min-h-14 items-center gap-2 rounded-full border border-[#d9d9df] px-3.5 text-base min-[22rem]:text-lg transition-[scale] duration-300 ease-soft hover:scale-105 active:scale-95 sm:min-h-13 sm:px-6 sm:text-xl"
           >
             {picked === i && (
               <motion.span
@@ -30,6 +30,7 @@ export function Hobbies() {
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
+            <Icon name={h.icon} className="relative size-6 shrink-0 sm:hidden" />
             <span className={`relative transition-colors duration-300 ${picked === i ? "text-white" : ""}`}>{h.name}</span>
           </button>
         ))}

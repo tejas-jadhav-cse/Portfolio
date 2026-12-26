@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/content";
+import { siteHost } from "@/lib/links";
 
 /* The preview card shown when the site is shared on LinkedIn, WhatsApp and so on. */
 export const alt = `${site.name}. ${site.headline.join(" ")}`;
@@ -40,7 +41,7 @@ export default async function Image() {
         <div
           style={{ display: "flex", marginTop: 62, padding: "12px 28px", border: "2px solid #E6E6EA", borderRadius: 60, fontSize: 30, letterSpacing: "-0.045em" }}
         >
-          {`${site.name}, ${site.city}`}
+          {`${site.name}, ${site.city} · ${siteHost}`}
         </div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 34, fontSize: 108, lineHeight: 1, letterSpacing: "-0.055em" }}>
           {site.headline.map((row) => (

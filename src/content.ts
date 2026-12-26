@@ -30,7 +30,7 @@ export const site = {
   role: "Full Stack Developer, Product Designer, Builder",
   city: "Nashik",
   timeZone: "Asia/Kolkata",
-  url: "", // your own domain, e.g. "https://yourname.com". Leave "" to use the Vercel address.
+  url: "https://tejasjadhav.design", // your own domain. Leave "" to use the Vercel address.
   accent: "#5B3DF5",
 
   // ---------- Contact ----------

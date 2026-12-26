@@ -10,6 +10,7 @@ import { InterruptButton } from "./Interrupt";
 /**
  * Small push notifications, one per stretch of page and never twice in a visit.
  * Closing one stops the rest: a joke should know when to leave.
+ * Never on phones, where they would cover the page.
  */
 export function Nudges() {
   const pathname = usePathname();
@@ -19,7 +20,9 @@ export function Nudges() {
 
   useEffect(() => {
     setShown(null);
+    const wide = window.matchMedia("(min-width: 48rem)");
     const onScroll = () => {
+      if (!wide.matches) return;
       const seen = new Set<string>(sessionStorage.getItem("nudges")?.split(",") ?? []);
       if (seen.has("off") || document.querySelector("dialog[open]") || document.documentElement.dataset.tool === "note") return;
       const at = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -42,7 +45,7 @@ export function Nudges() {
   const nudge = shown === null ? null : list[shown];
 
   return (
-    <div role="status" data-tool-ui className="pointer-events-none fixed inset-x-3 top-20 z-[44] flex justify-center md:inset-x-auto md:top-24 md:right-6">
+    <div role="status" data-tool-ui className="pointer-events-none fixed top-24 right-6 z-[44] flex justify-center max-md:hidden">
       <AnimatePresence>
         {nudge && (
           <motion.div

@@ -1,18 +1,20 @@
 import { site } from "@/content";
 import { Coffee } from "./Coffee";
-import { socials } from "@/lib/links";
+import { siteHost, siteUrl, socials } from "@/lib/links";
+
+const links = [...socials, { label: siteHost, url: siteUrl }];
 
 export function Footer() {
   return (
     <footer className="overflow-clip pt-6 text-center">
-      <ul className="flex flex-wrap justify-center gap-x-12 gap-y-1 px-5 text-xl tracking-[-0.04em] sm:gap-x-16">
-        {socials.map((link) => (
-          <li key={link.label}>
+      {/* Six equal cells: two, three or six to a row, so no row is ever left short */}
+      <ul className="mx-auto grid max-w-[73.75rem] grid-cols-2 gap-2.5 px-5 text-base tracking-[-0.04em] min-[22rem]:text-lg sm:grid-cols-3 lg:grid-cols-6">
+        {links.map((link) => (
+          <li key={link.label} className="min-w-0">
             <a
               href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline-grow relative block py-2 transition-colors duration-300 hover:text-accent"
+              {...(link.url === siteUrl ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+              className="flex min-h-14 items-center justify-center rounded-2xl bg-[#f7f7f9] px-2 transition-colors duration-300 hover:bg-ink hover:text-white"
             >
               {link.label}
             </a>
