@@ -217,10 +217,7 @@ function Garba() {
           </g>
         </motion.g>
       ))}
-      <g className="group-hover:animate-[beat_0.5s_ease-in-out_infinite] [transform-box:fill-box] [transform-origin:center]">
-        <rect x="194" y="92" width="11" height="56" rx="5" fill="#0C0C10" transform="rotate(32 200 120)" />
-        <rect x="194" y="92" width="11" height="56" rx="5" fill="#fff" transform="rotate(-32 200 120)" />
-      </g>
+      <circle cx="200" cy="120" r="13" fill="#FFC531" className="group-hover:animate-[beat_0.5s_ease-in-out_infinite] [transform-box:fill-box] [transform-origin:center]" />
     </Frame>
   );
 }

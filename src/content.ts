@@ -185,7 +185,6 @@ export const site = {
   garba: {
     title: ["Six months of work.", "One night of garba."],
     text: "I gave half a year to one night. I came in from tech and left with a degree in sales, marketing and the real world. No certificate. Sore feet.",
-    clack: ["clack!", "tak!", "one more round!"],
     numbers: [
       { prefix: "", value: 5000, suffix: "+", label: "people, dancing", color: "#FFC531" },
       { prefix: "₹", value: 12, suffix: " lakh+", label: "in sales", color: "#FFB3D1" },

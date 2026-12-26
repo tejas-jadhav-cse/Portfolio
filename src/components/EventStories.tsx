@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useState } from "react";
 import { site } from "@/content";
 import { CountUp } from "./CountUp";
@@ -9,7 +9,6 @@ import { Photo } from "./Photo";
 import { Reveal } from "./Reveal";
 
 const wrap = "mx-auto max-w-[73.75rem] px-5 pt-36 sm:px-7";
-const soft = [0.22, 1, 0.36, 1] as const;
 
 function Title({ id, rows }: { id: string; rows: string[] }) {
   return (
@@ -113,56 +112,15 @@ export function SunhacksStory() {
   );
 }
 
-/** Two dandiya sticks. Tap and they clack. */
-function Dandiya() {
-  const [clacks, setClacks] = useState(0);
-  return (
-    <button type="button" aria-label="Clack the dandiya sticks" data-cursor="Clack!" onClick={() => setClacks((n) => n + 1)} className="relative mx-auto block size-40 sm:size-48">
-      {[-1, 1].map((side) => (
-        <motion.svg
-          key={`${side}-${clacks}`}
-          viewBox="0 0 40 180"
-          aria-hidden
-          className="absolute inset-y-0 left-1/2 h-full origin-bottom -translate-x-1/2"
-          initial={{ rotate: side * 46 }}
-          whileInView={{ rotate: [side * 46, side * 20, side * 34, side * 20, side * 27] }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
-        >
-          <rect x="13" y="6" width="14" height="168" rx="7" fill={side < 0 ? "#F4502E" : "#7C3AED"} />
-          {[24, 58, 92, 126].map((y, i) => (
-            <rect key={y} x="13" y={y} width="14" height="13" fill={["#FFC531", "#17C964", "#FF5FA8", "#7BE4FF"][i]} />
-          ))}
-        </motion.svg>
-      ))}
-      <AnimatePresence>
-        <motion.span
-          key={clacks}
-          aria-hidden
-          className="absolute -top-4 left-1/2 text-2xl font-semibold whitespace-nowrap text-[#C2410C]"
-          initial={{ opacity: 0, scale: 0.4, x: "-50%" }}
-          animate={{ opacity: clacks ? [0, 1, 1, 0] : 0, scale: 1.1, x: "-50%", y: -18 }}
-          transition={{ duration: 1.1, delay: 0.15, ease: soft }}
-        >
-          {site.garba.clack[clacks % site.garba.clack.length]}
-        </motion.span>
-      </AnimatePresence>
-    </button>
-  );
-}
-
 export function GarbaStory() {
   const g = site.garba;
   const [open, setOpen] = useState(0);
   return (
     <section id="garba" aria-labelledby="garba-title" className={`${wrap} scroll-mt-10`}>
       <div className="text-center">
-        <Dandiya />
-        <div className="mt-7">
-          <Eyebrow from="ticket" to="coin">
-            Garba Ni Raat, Nashik
-          </Eyebrow>
-        </div>
+        <Eyebrow from="ticket" to="coin">
+          Garba Ni Raat, Nashik
+        </Eyebrow>
         <Title id="garba-title" rows={g.title} />
         <p className="mx-auto mt-6 max-w-[31em] text-xl leading-[1.38] sm:text-[1.375rem]">{g.text}</p>
       </div>
