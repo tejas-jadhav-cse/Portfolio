@@ -106,14 +106,6 @@ export const site = {
   // Your visitor's own cursor
   you: { name: "You", idle: ["You (still there?)", "You, frozen by beauty", "You, thinking about lunch"] },
 
-  // Little push notifications while scrolling. `at` is how far down the page (0 to 1).
-  nudges: [
-    { page: "/", at: 0.2, icon: "pot", tint: "#FFE9D6", title: "Your idea is getting cold", text: "Send it before it goes soggy." },
-    { page: "/", at: 0.52, icon: "heart", tint: "#FFE1EC", title: "We need to talk", text: "You’ve been scrolling for a while and still no hi?" },
-    { page: "/about", at: 0.35, icon: "smile", tint: "#FFF1C2", title: "This is getting serious", text: "You already know my CGPA. I don’t even know your name." },
-    { page: "/works", at: 0.45, icon: "coin", tint: "#DDF7E5", title: "One seat left: number seven", text: "Yours has a cushion. Just saying." },
-  ] as { page: string; at: number; icon: IconName; tint: string; title: string; text: string }[],
-
   places: [
     "SECT India",
     "ELRON",

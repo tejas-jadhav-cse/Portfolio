@@ -8,7 +8,6 @@ import { Header } from "@/components/Header";
 import { Inspector } from "@/components/Inspector";
 import { InterruptDialog } from "@/components/Interrupt";
 import { Notes } from "@/components/Notes";
-import { Nudges } from "@/components/Nudges";
 import { Providers } from "@/components/Providers";
 import { ScrollThumb } from "@/components/ScrollThumb";
 import { Toolbar } from "@/components/Toolbar";
@@ -65,7 +64,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <ScrollThumb />
           <CursorTag />
           <InterruptDialog />
-          <Nudges />
           <Toolbar />
           <Inspector />
           <Notes />
