@@ -71,7 +71,7 @@ export const site = {
   },
   // My face in the headline
   headlineSays: ["Shh.", "Hi. That’s my nose.", "Okay, one more.", "We’re friends now."],
-  nashik: { word: "Nashik", says: "Grapes, ghats and me. In that order." },
+  nashik: { word: "Nashik", says: "Grapes, ghats and me. In that order.", footerSays: "Best cooked after 9 pm. Like me." },
   thinking: {
     questions: [
       "Biryani or pizza? Careful.",

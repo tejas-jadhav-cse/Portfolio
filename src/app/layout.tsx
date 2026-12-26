@@ -10,6 +10,7 @@ import { InterruptDialog } from "@/components/Interrupt";
 import { Notes } from "@/components/Notes";
 import { Nudges } from "@/components/Nudges";
 import { Providers } from "@/components/Providers";
+import { ScrollThumb } from "@/components/ScrollThumb";
 import { Toolbar } from "@/components/Toolbar";
 import { site } from "@/content";
 import { siteUrl } from "@/lib/links";
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 // Plays the opening curtain once per visit, before the first paint
-const introScript = `try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.intro="";sessionStorage.setItem("intro","1")}}catch(e){}`;
+const introScript = `document.documentElement.classList.add("own-scroll");try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.intro="";sessionStorage.setItem("intro","1")}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main" className="overflow-x-clip">{children}</main>
           <Footer />
           <BackToTop />
+          <ScrollThumb />
           <CursorTag />
           <InterruptDialog />
           <Nudges />

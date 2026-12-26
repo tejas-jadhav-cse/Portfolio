@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useState } from "react";
 import { site } from "@/content";
+import { Nashik } from "./Stickers";
 
 /** Copy(right) gets crossed out and corrected. Poke it for other opinions. */
 function Copywrong() {
@@ -46,19 +47,34 @@ function Copywrong() {
   );
 }
 
-/** The copyright line. Every so often the cup leans in and clinks the words. */
+/** The copyright line. The cup just steams, until you tap it: then it clinks the words. */
 export function Coffee() {
   const { instead, cheers } = site.coffee;
+  const [clinks, setClinks] = useState(0);
+  const [before, after] = site.signOff.split(site.nashik.word);
+  const clinking = clinks ? "clinking" : "";
   return (
     <div className="coffee mx-auto mt-10 flex max-w-[73.75rem] flex-wrap items-center justify-center gap-x-10 gap-y-2 px-5 text-xl tracking-[-0.045em] sm:text-[1.375rem] lg:flex-nowrap lg:justify-between">
       <Copywrong />
-      <p className="text-base text-muted max-lg:order-last max-lg:w-full max-lg:text-center lg:text-lg">{site.signOff}</p>
-      <p className="flex items-center gap-3 lg:whitespace-nowrap" data-cursor={cheers}>
-        <span className="coffee-text inline-block text-right">{instead}</span>
-        <span aria-hidden className="relative shrink-0">
-          <span className="coffee-cheers absolute -top-5 -left-9 text-base font-semibold whitespace-nowrap text-[#C2410C]">{cheers}</span>
-          <Image src="/moments/coffee.webp" alt="" width={120} height={170} className="coffee-cup h-20 w-auto" />
+      <p className="text-base text-muted max-lg:order-last max-lg:w-full max-lg:text-center lg:text-lg">
+        {before}
+        <Nashik footer />
+        {after}
+      </p>
+      <p className="flex items-center gap-3 lg:whitespace-nowrap">
+        <span key={`text-${clinks}`} className={`coffee-text inline-block text-right ${clinking}`}>
+          {instead}
         </span>
+        <button type="button" aria-label="Clink the coffee cup" data-cursor="Clink me" onClick={() => setClinks((n) => n + 1)} className="relative shrink-0">
+          <span key={`cheers-${clinks}`} aria-hidden className={`coffee-cheers absolute -top-5 -left-9 text-base font-semibold whitespace-nowrap text-[#C2410C] ${clinking}`}>
+            {cheers}
+          </span>
+          <svg viewBox="0 0 40 30" aria-hidden className="coffee-steam absolute -top-5 left-1/2 w-8 -translate-x-1/2" fill="none" stroke="#B9B4C2" strokeWidth="2.5" strokeLinecap="round">
+            <path d="M14 27q-5-6 0-12t0-11" />
+            <path d="M26 27q-5-6 0-12t0-11" />
+          </svg>
+          <Image key={`cup-${clinks}`} src="/moments/coffee.webp" alt="" width={120} height={170} className={`coffee-cup h-20 w-auto ${clinking}`} />
+        </button>
       </p>
     </div>
   );

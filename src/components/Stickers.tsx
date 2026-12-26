@@ -129,9 +129,10 @@ export function HeadlineFace() {
 }
 
 /** "Nashik" in the label. Look at it and I pop up with the local news. */
-export function Nashik() {
+export function Nashik({ footer = false }: { footer?: boolean }) {
   const [open, setOpen] = useState(false);
-  const { word, says } = site.nashik;
+  const { word } = site.nashik;
+  const says = footer ? site.nashik.footerSays : site.nashik.says;
   return (
     <button
       type="button"
@@ -149,7 +150,9 @@ export function Nashik() {
         {open && (
           <motion.span
             aria-hidden
-            className="pointer-events-none absolute bottom-[calc(100%-0.25rem)] left-1/2 z-30 -ml-46 flex w-52 items-end md:-bottom-9 md:left-[calc(100%+5.5rem)] md:ml-0"
+            className={`pointer-events-none absolute bottom-[calc(100%-0.25rem)] left-1/2 z-30 flex w-52 items-end ${
+              footer ? "-ml-20" : "-ml-46 md:-bottom-9 md:left-[calc(100%+5.5rem)] md:ml-0"
+            }`}
             initial={{ y: 46, scale: 0.4, opacity: 0, rotate: -14 }}
             animate={{ y: 0, scale: 1, opacity: 1, rotate: 0 }}
             exit={{ y: 40, scale: 0.5, opacity: 0 }}
