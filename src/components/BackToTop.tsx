@@ -1,18 +1,11 @@
 "use client";
 
 import { useLenis } from "lenis/react";
-import { useEffect, useState } from "react";
+import { useScrollPlace } from "./use-scroll-place";
 
 export function BackToTop() {
   const lenis = useLenis();
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 600);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const visible = useScrollPlace(600);
 
   return (
     <button

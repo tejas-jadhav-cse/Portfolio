@@ -6,6 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content";
+import { DownloadButton } from "./DownloadButton";
+import { InterruptButton } from "./Interrupt";
 
 const links = [
   { href: "/", label: "Home" },
@@ -73,18 +75,14 @@ export function Header() {
 
   return (
     <header>
-      {/* Name and CV sit at the top of the page and scroll away with it */}
-      <div className="absolute inset-x-0 top-0 z-30 mx-auto flex h-24 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="text-lg tracking-tight">
+      {/* Name and button sit at the top of the page and scroll away with it */}
+      <div className="absolute inset-x-0 top-0 z-30 mx-auto flex h-24 max-w-[81.25rem] items-center justify-between px-5 sm:px-7">
+        <Link href="/" className="flex min-h-11 items-center text-[1.375rem] tracking-[-0.05em]">
           {site.name}
         </Link>
-        <a
-          href={site.cv}
-          download
-          className="hidden rounded-full bg-ink px-5 py-2.5 text-[0.95rem] text-white transition-transform duration-300 hover:scale-[1.04] md:block"
-        >
-          Download me
-        </a>
+        <InterruptButton className="hidden min-h-12 items-center rounded-full bg-ink px-6.5 text-base tracking-[-0.03em] text-white transition-[scale,background-color] duration-300 ease-soft hover:scale-[1.04] hover:bg-[#2a2933] active:scale-95 md:flex">
+          Interrupt me
+        </InterruptButton>
       </div>
 
       {/* Desktop menu */}
@@ -92,9 +90,10 @@ export function Header() {
         aria-label="Main"
         className="pointer-events-none fixed inset-x-0 top-5 z-40 hidden justify-center md:flex"
       >
-        <div className="pointer-events-auto relative rounded-full p-1.5">
+        <div data-el="tabs" className="pointer-events-auto relative rounded-full p-1.5">
+          <span aria-hidden className="absolute inset-0 rounded-full bg-white shadow-[0_4px_28px_rgb(12_12_16/0.07)]" />
           <PillBackground visible={scrolled} />
-          <ul className="relative flex" onMouseLeave={() => setHovered(null)}>
+          <ul className="relative flex gap-1.5" onMouseLeave={() => setHovered(null)}>
             {links.map((link) => (
               <li key={link.href}>
                 <Link
@@ -103,12 +102,12 @@ export function Header() {
                   onMouseEnter={() => setHovered(link.href)}
                   onFocus={() => setHovered(link.href)}
                   onBlur={() => setHovered(null)}
-                  className="relative block rounded-full px-5 py-2 text-base"
+                  className="relative block rounded-full px-5 py-2.5 text-base font-medium tracking-[-0.03em] lg:px-6"
                 >
                   {highlighted === link.href && (
                     <motion.span
                       layoutId="nav-highlight"
-                      className="absolute inset-0 bg-[#f1f1f3]"
+                      className="absolute inset-0 bg-[#ececef]"
                       style={{ borderRadius: 999 }}
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
                     />
@@ -155,7 +154,7 @@ export function Header() {
               className="flex h-full flex-col px-5 pt-6 pb-10"
             >
               <div className="flex h-12 items-center justify-between">
-                <span className="text-lg tracking-tight">{site.name}</span>
+                <span className="text-[1.375rem] tracking-[-0.05em]">{site.name}</span>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -177,7 +176,7 @@ export function Header() {
                       onClick={() => setOpen(false)}
                       aria-current={isActive(pathname, link.href) ? "page" : undefined}
                       className={`title block rounded-full px-6 py-2 ${
-                        isActive(pathname, link.href) ? "bg-[#f1f1f3]" : ""
+                        isActive(pathname, link.href) ? "bg-[#ececef]" : ""
                       }`}
                     >
                       {link.label}
@@ -185,13 +184,14 @@ export function Header() {
                   </motion.li>
                 ))}
               </ul>
-              <a
-                href={site.cv}
-                download
-                className="rounded-full bg-ink py-4 text-center text-base text-white"
-              >
-                Download me
-              </a>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <span onClick={() => setOpen(false)}>
+                  <InterruptButton className="flex min-h-14 items-center rounded-full bg-ink px-7 text-lg text-white">
+                    Interrupt me
+                  </InterruptButton>
+                </span>
+                <DownloadButton />
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

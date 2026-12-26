@@ -1,81 +1,66 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Arrow } from "./Icon";
+import { InterruptButton } from "./Interrupt";
+
 type Props = {
   children: string;
+  /** Leave out to open the "I'm listening" card instead */
   href?: string;
   variant?: "dark" | "light";
-  download?: boolean;
+  download?: string;
   external?: boolean;
-  /** "down" for downloads, "right" for everything else */
-  arrow?: "right" | "down";
+  arrow?: "right" | "down" | "none";
   cursor?: string; // label for the trailing cursor tag
 };
 
-function Arrow({ direction }: { direction: "right" | "down" }) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      className={`size-4 ${direction === "down" ? "rotate-90" : ""}`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M3 8h10M9 4l4 4-4 4" />
-    </svg>
-  );
-}
-
-export function PillButton({
-  children,
-  href,
-  variant = "dark",
-  download,
-  external,
-  arrow = "right",
-  cursor,
-}: Props) {
+export function PillButton({ children, href, variant = "dark", download, external, arrow = "right", cursor }: Props) {
   const dark = variant === "dark";
-  const move =
-    arrow === "right"
-      ? ["group-hover:translate-x-full", "-translate-x-full group-hover:translate-x-0"]
-      : ["group-hover:translate-y-full", "-translate-y-full group-hover:translate-y-0"];
+  const down = arrow === "down";
   const glide = "absolute inset-0 grid place-items-center transition-transform duration-500 ease-soft";
+  const turn = down ? "rotate-90" : "";
 
-  const className = `group inline-flex items-center gap-4 rounded-full py-2 pr-2 pl-6 text-base transition-transform duration-300 ${
-    dark ? "bg-ink text-white" : "border border-line bg-white text-ink shadow-soft"
-  } ${href ? "hover:scale-[1.03] active:scale-[0.98]" : "cursor-not-allowed"}`;
+  const className = `group inline-flex min-h-14 items-center rounded-full text-lg tracking-[-0.04em] transition-[scale,background-color,color] duration-300 ease-soft hover:scale-[1.03] active:scale-[0.97] ${
+    arrow === "none" ? "px-8" : "gap-5 pr-2 pl-7 max-sm:gap-2.5 max-sm:pl-5 max-sm:text-base"
+  } ${dark ? "bg-ink text-white hover:bg-[#2a2933]" : "border border-ink bg-white text-ink hover:bg-[#ececef]"}`;
 
-  const content = (
+  const content: ReactNode = (
     <>
       {children}
-      <span
-        aria-hidden
-        className={`relative size-9 shrink-0 overflow-hidden rounded-full ${
-          dark ? "bg-white text-ink" : "bg-ink text-white"
-        }`}
-      >
-        <span className={`${glide} ${move[0]}`}>
-          <Arrow direction={arrow} />
+      {arrow !== "none" && (
+        <span
+          aria-hidden
+          className={`relative size-10 shrink-0 overflow-hidden rounded-full ${dark ? "bg-white text-ink" : "bg-[#ececef] group-hover:bg-white"}`}
+        >
+          <span className={`${glide} ${down ? "group-hover:translate-y-full" : "group-hover:translate-x-full"}`}>
+            <Arrow className={`w-4 ${turn}`} />
+          </span>
+          <span
+            className={`${glide} ${
+              down ? "-translate-y-full group-hover:translate-y-0" : "-translate-x-full group-hover:translate-x-0"
+            }`}
+          >
+            <Arrow className={`w-4 ${turn}`} />
+          </span>
         </span>
-        <span className={`${glide} ${move[1]}`}>
-          <Arrow direction={arrow} />
-        </span>
-      </span>
+      )}
     </>
   );
 
-  // Without a destination (placeholder details) it is shown, but not clickable.
-  if (!href) {
+  if (!href) return <InterruptButton className={className}>{content}</InterruptButton>;
+
+  if (href.startsWith("/") && !download) {
     return (
-      <span className={className} aria-disabled="true">
+      <Link href={href} data-cursor={cursor} className={className}>
         {content}
-      </span>
+      </Link>
     );
   }
 
   return (
     <a
       href={href}
+      data-ask
       download={download}
       data-cursor={cursor}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

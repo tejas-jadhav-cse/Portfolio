@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import type { Project } from "@/content";
 import { tintOf } from "@/lib/tint";
+import { Arrow } from "./Icon";
 import { ProjectImage } from "./ProjectImage";
 
 type CardProps = { project: Project; index: number; total: number; progress: MotionValue<number> };
@@ -18,7 +19,7 @@ function DeckCard({ project, index, total, progress }: CardProps) {
       <motion.div style={{ scale }} className="deck-card origin-top">
         <Link
           href={`/works/${project.slug}`}
-          data-cursor="Open it"
+          data-cursor="Still warm"
           className="group grid gap-6 rounded-[2rem] border border-white p-4 shadow-soft sm:p-8 md:grid-cols-[1fr_1.5fr] md:items-center md:gap-8"
           style={{ background: tintOf(project.color) }}
         >
@@ -26,21 +27,19 @@ function DeckCard({ project, index, total, progress }: CardProps) {
             <p className="text-sm tabular-nums" aria-hidden>
               {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </p>
-            <h3 className="mt-3 text-3xl tracking-[-0.04em] sm:text-4xl">{project.name}</h3>
-            <p className="mt-3 text-base">{project.description}</p>
+            <h3 className="mt-3 text-4xl leading-none tracking-[-0.055em] sm:text-5xl">{project.name}</h3>
+            <p className="mt-4 text-lg leading-snug sm:text-xl">{project.description}</p>
             <p className="mt-3 text-sm text-muted">
-              {project.category} · {project.year}
+              {project.outcome}
             </p>
             <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-base text-white">
-              View project
-              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
+              How I built it
+              <Arrow className="w-4 transition-transform duration-300 ease-soft group-hover:translate-x-1" />
             </span>
           </div>
           <ProjectImage
             project={project}
-            className="order-1 aspect-[4/3] md:order-2 md:aspect-[3/2]"
+            className="order-1 aspect-[8/5] md:order-2"
             sizes="(min-width: 768px) 560px, 100vw"
           />
         </Link>

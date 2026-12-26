@@ -6,19 +6,21 @@ import { CursorTag } from "@/components/CursorTag";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Inspector } from "@/components/Inspector";
+import { InterruptDialog } from "@/components/Interrupt";
 import { Notes } from "@/components/Notes";
+import { Nudges } from "@/components/Nudges";
 import { Providers } from "@/components/Providers";
 import { Toolbar } from "@/components/Toolbar";
 import { site } from "@/content";
 import { siteUrl } from "@/lib/links";
 import "./globals.css";
 
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+const dmSans = DM_Sans({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: `${site.name} · ${site.role}`, template: `%s · ${site.name}` },
-  description: site.intro,
+  description: `${site.name} is a ${site.role.toLowerCase().replace(/, ([^,]*)$/, " and $1")} from ${site.city}. ${site.intro}`,
   authors: [{ name: site.name }],
   openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
   twitter: { card: "summary_large_image" },
@@ -40,11 +42,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="font-sans">
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <div className="intro" aria-hidden>
-          <span className="intro-name">{site.name}</span>
-          <span className="intro-line" />
+          <span className="intro-name">Listening…</span>
+          <span className="intro-bars">
+            <i /> <i /> <i /> <i /> <i />
+          </span>
         </div>
         <noscript>
-          <style>{`[data-reveal],[data-sticker]{opacity:1!important;transform:none!important}[data-curtain]{display:none}.word{opacity:1!important}`}</style>
+          <style>{`[data-reveal],[data-sticker]{opacity:1!important;transform:none!important}[data-curtain]{display:none}.word{opacity:1!important;transform:none!important}.bubble .bubble-text,.chat-caption-wait{opacity:1!important;transform:none!important}.bubble-dots{display:none!important}`}</style>
         </noscript>
         <a
           href="#main"
@@ -54,10 +58,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <Providers>
           <Header />
-          <main id="main">{children}</main>
+          <main id="main" className="overflow-x-clip">{children}</main>
           <Footer />
           <BackToTop />
           <CursorTag />
+          <InterruptDialog />
+          <Nudges />
           <Toolbar />
           <Inspector />
           <Notes />

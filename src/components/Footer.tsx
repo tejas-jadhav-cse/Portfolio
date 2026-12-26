@@ -1,18 +1,33 @@
-import { isPlaceholder, site } from "@/content";
+import { site } from "@/content";
+import { Coffee } from "./Coffee";
+import { socials } from "@/lib/links";
 
 export function Footer() {
-  const links = [{ label: "LinkedIn", url: site.linkedin }, ...site.otherLinks];
-
   return (
-    <footer className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 sm:pb-28">
-      {/* A big signature: each letter lifts as you run over it */}
-      <p aria-hidden className="wordmark mb-6 flex flex-wrap justify-center gap-x-[0.25em] text-center">
+    <footer className="overflow-clip pt-6 text-center">
+      <ul className="flex flex-wrap justify-center gap-x-12 gap-y-1 px-5 text-xl tracking-[-0.04em] sm:gap-x-16">
+        {socials.map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-grow relative block py-2 transition-colors duration-300 hover:text-accent"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Coffee />
+      {/* A big signature, sunk into the floor: each letter jumps as you run over it */}
+      <p aria-hidden className="wordmark mt-14 -mb-[0.24em] whitespace-nowrap">
         {site.name.split(" ").map((word, w) => (
-          <span key={w} className="whitespace-nowrap">
+          <span key={w} className="mx-[0.09em] inline-block">
             {[...word].map((letter, i) => (
               <span
                 key={i}
-                className="inline-block transition-[transform,color] duration-300 ease-soft hover:-translate-y-[0.12em] hover:text-accent"
+                className="inline-block transition-[translate,color] duration-500 ease-soft hover:-translate-y-[0.14em] hover:text-accent hover:duration-150"
               >
                 {letter}
               </span>
@@ -20,24 +35,6 @@ export function Footer() {
           </span>
         ))}
       </p>
-      <div className="flex flex-col items-center justify-between gap-4 border-t border-line pt-8 text-base text-muted sm:flex-row">
-        <p>
-          © {new Date().getFullYear()} {site.name} · {site.city}
-        </p>
-        <ul className="flex flex-wrap justify-center gap-6">
-          {links.map((link) => (
-            <li key={link.label}>
-              {isPlaceholder(link.url) ? (
-                <span title="Add this link in src/content.ts">{link.label}</span>
-              ) : (
-                <a href={link.url} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-                  {link.label}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
     </footer>
   );
 }

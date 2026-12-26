@@ -2,8 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
-import { site } from "@/content";
-import { emailHref, whatsappHref } from "@/lib/links";
+import { mailTo, whatsappHref } from "@/lib/links";
 import { useTool } from "./tool-store";
 
 type Note = { id: number; path: string; x: number; y: number; text: string };
@@ -29,9 +28,9 @@ export function Notes() {
     if (note.text.trim()) setNotes((all) => [...all.filter((n) => n.id !== note.id), note]);
   };
 
-  const message = open ? `Hi ${site.name}, a note on your ${open.path} page:\n\n${open.text.trim()}` : "";
+  const message = open ? `Hi Tejas, a note on your ${open.path} page:\n\n${open.text.trim()}` : "";
   const whatsapp = whatsappHref(message);
-  const email = emailHref && `${emailHref}?subject=${encodeURIComponent("A note on your site")}&body=${encodeURIComponent(message)}`;
+  const email = mailTo("A note on your site", message);
   const action = "flex-1 rounded-full px-3 py-2 text-center text-sm";
   const off = "cursor-not-allowed opacity-40";
 
@@ -80,14 +79,14 @@ export function Notes() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => keep(open)}
-              className={`${action} bg-ink text-white ${whatsapp && open.text.trim() ? "" : off}`}
+              className={`${action} bg-ink text-white ${open.text.trim() ? "" : off}`}
             >
               WhatsApp
             </a>
             <a
               href={open.text.trim() ? email : undefined}
               onClick={() => keep(open)}
-              className={`${action} border border-line ${email && open.text.trim() ? "" : off}`}
+              className={`${action} border border-line ${open.text.trim() ? "" : off}`}
             >
               Email
             </a>
@@ -113,9 +112,6 @@ export function Notes() {
               Pin it
             </button>
           </div>
-          {(!whatsapp || !email) && (
-            <p className="mt-2 text-center text-xs text-muted">[Placeholder] Sending needs your contact details.</p>
-          )}
         </div>
       )}
     </div>

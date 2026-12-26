@@ -1,16 +1,17 @@
 "use client";
 
 import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
-type Props = { children: ReactNode; delay?: number; className?: string };
+type Props = { children: ReactNode; delay?: number; className?: string; style?: CSSProperties };
 
 /** Fades content in with a slight scale the first time it is seen. */
-export function Reveal({ children, delay = 0, className }: Props) {
+export function Reveal({ children, delay = 0, className, style }: Props) {
   return (
     <motion.div
       data-reveal
       className={className}
+      style={style}
       initial={{ opacity: 0, scale: 0.96, y: 18 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}

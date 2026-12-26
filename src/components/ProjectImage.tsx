@@ -3,7 +3,6 @@
 import { motion } from "motion/react";
 import Image from "next/image";
 import type { Project } from "@/content";
-import { tintOf } from "@/lib/tint";
 
 type Props = {
   project: Project;
@@ -15,31 +14,18 @@ type Props = {
 
 /** The picture itself: a curtain in the project's colour lifts to reveal it. */
 export function ProjectImage({ project, className, sizes, alt = "", eager }: Props) {
-  const tint = tintOf(project.color);
-
   return (
     <div className={`relative overflow-hidden rounded-2xl bg-white shadow-soft ${className}`}>
       <div className="absolute inset-0 transition-transform duration-700 ease-soft group-hover:scale-[1.06]">
-        {project.image ? (
-          <Image
-            src={project.image}
-            alt={alt}
-            fill
-            sizes={sizes}
-            loading={eager ? "eager" : "lazy"}
-            fetchPriority={eager ? "high" : "auto"}
-            className="object-cover"
-          />
-        ) : (
-          <div
-            className="grid size-full place-items-center p-6 text-center text-sm"
-            style={{ background: `linear-gradient(145deg, #fff, ${tint})` }}
-          >
-            <span className="rounded-full border border-dashed border-ink/30 px-4 py-2 text-muted">
-              Project image placeholder
-            </span>
-          </div>
-        )}
+        <Image
+          src={project.image}
+          alt={alt}
+          fill
+          sizes={sizes}
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
+          className="object-cover object-top"
+        />
       </div>
       {!eager && (
         <motion.div

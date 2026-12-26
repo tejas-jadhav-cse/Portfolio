@@ -2,16 +2,18 @@
 
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
+import { site } from "@/content";
 
-const spring = { stiffness: 450, damping: 38, mass: 0.6 };
+const spring = { stiffness: 500, damping: 36, mass: 0.5 };
 
 /**
- * A second, friendly cursor that trails the pointer and says what you can do.
- * Any element opts in with data-cursor="label". Mouse only; the real cursor stays.
+ * You are in the file too. The arrow itself is the real pointer (globals.css);
+ * this is the name tag that follows it. data-cursor="label" changes what it says,
+ * and it gets a little needy when you stop moving. Mouse only.
  */
 export function CursorTag() {
   const reduced = useReducedMotion();
-  const [label, setLabel] = useState("");
+  const [label, setLabel] = useState(site.you.name);
   const [visible, setVisible] = useState(false);
   const [flip, setFlip] = useState(false);
   const x = useMotionValue(-200);
@@ -23,24 +25,27 @@ export function CursorTag() {
     if (reduced || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     let last: { x: number; y: number } | null = null;
     let showing = false;
+    let nap: ReturnType<typeof setTimeout>;
+    let naps = 0;
 
     const read = (target: Element | null) => {
-      const next = target?.closest("[data-cursor]")?.getAttribute("data-cursor") ?? "";
-      showing = next !== "";
+      const typing = target?.closest("input, textarea, select");
+      setLabel(target?.closest("[data-cursor]")?.getAttribute("data-cursor") || site.you.name);
+      showing = !typing;
       setVisible(showing);
-      if (next) setLabel(next);
+      clearTimeout(nap);
+      nap = setTimeout(() => setLabel(site.you.idle[naps++ % site.you.idle.length]), 7000);
     };
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
       last = { x: event.clientX, y: event.clientY };
-      // Arrive where the pointer is instead of flying in from the old spot
       if (!showing) {
         sx.jump(last.x);
         sy.jump(last.y);
       }
       x.set(last.x);
       y.set(last.y);
-      setFlip(last.x > window.innerWidth - 240);
+      setFlip(last.x > window.innerWidth - 230);
       read(event.target as Element);
     };
     const onScroll = () => last && read(document.elementFromPoint(last.x, last.y));
@@ -48,11 +53,11 @@ export function CursorTag() {
       showing = false;
       setVisible(false);
     };
-
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
+      clearTimeout(nap);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", onScroll);
       document.documentElement.removeEventListener("pointerleave", onLeave);
@@ -61,21 +66,14 @@ export function CursorTag() {
 
   return (
     <motion.div aria-hidden className="pointer-events-none fixed top-0 left-0 z-50" style={{ x: sx, y: sy }}>
-      <div
+      <span
         data-cursor-tag
-        className={`transition-[opacity,scale] duration-200 ${visible ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
+        className={`absolute top-6 bg-[#FF5FA8] px-2.5 py-1 text-base font-medium whitespace-nowrap text-ink transition-[opacity,scale] duration-200 ${
+          flip ? "right-1 origin-top-right" : "left-5 origin-top-left"
+        } ${visible ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
       >
-        <svg viewBox="0 0 16 16" className={`absolute top-4 left-4 size-4 text-accent ${flip ? "hidden" : ""}`}>
-          <path d="M1 1l5.5 14 2-6.5L15 6.5z" fill="currentColor" />
-        </svg>
-        <span
-          className={`absolute top-8 rounded-full bg-accent px-3.5 py-1.5 text-sm whitespace-nowrap text-white shadow-soft ${
-            flip ? "right-2" : "left-7"
-          }`}
-        >
-          {label}
-        </span>
-      </div>
+        {label}
+      </span>
     </motion.div>
   );
 }

@@ -2,9 +2,9 @@
 @import "lenis/dist/lenis.css";
 
 @theme inline {
-  --color-ink: #0c0c11;
-  --color-muted: #6b6b75;
-  --color-line: #e9e9ed;
+  --color-ink: #0c0c10;
+  --color-muted: #6b6b73;
+  --color-line: #e6e6ea;
   --color-accent: var(--accent);
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --shadow-soft: 0 1px 2px rgb(12 12 17 / 0.04), 0 8px 30px rgb(12 12 17 / 0.07);
@@ -18,6 +18,9 @@ html {
 body {
   color: var(--color-ink);
   font-size: 1.125rem;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -43,16 +46,22 @@ p {
   text-wrap: pretty;
 }
 
+.hero-title {
+  font-size: clamp(2.75rem, 7.4vw, 6.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
 .display {
-  font-size: clamp(2.5rem, 1.8125rem + 2.94vw, 4.25rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.75rem, 6.6vw, 5.625rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
 }
 
 .title {
-  font-size: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.375rem, 4.2vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
 }
 
 /* First-screen entrance. Pure CSS so it never waits for JavaScript. */
@@ -88,25 +97,46 @@ html[data-intro] .intro {
 }
 .intro-name {
   font-size: 2rem;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.055em;
   animation: rise 0.6s var(--ease-soft) backwards;
 }
-.intro-line {
-  width: 8rem;
-  height: 2px;
+.intro-bars {
+  display: flex;
+  height: 2rem;
+  align-items: center;
+  gap: 5px;
+}
+.intro-bars i {
+  width: 5px;
+  height: 100%;
+  border-radius: 5px;
   background: var(--accent);
-  transform-origin: left;
-  animation: draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.1s backwards;
+  animation: listen 0.55s ease-in-out infinite alternate;
+}
+.intro-bars i:nth-child(2) {
+  animation-delay: -0.3s;
+  background: #ffc531;
+}
+.intro-bars i:nth-child(3) {
+  animation-delay: -0.12s;
+  background: #f4502e;
+}
+.intro-bars i:nth-child(4) {
+  animation-delay: -0.42s;
+  background: #17c964;
+}
+.intro-bars i:nth-child(5) {
+  animation-delay: -0.2s;
+}
+@keyframes listen {
+  from {
+    transform: scaleY(0.15);
+  }
 }
 @keyframes curtain-up {
   to {
     transform: translateY(-100%);
     visibility: hidden;
-  }
-}
-@keyframes draw {
-  from {
-    transform: scaleX(0);
   }
 }
 
@@ -135,33 +165,444 @@ html[data-intro] .intro {
     transform: translateY(3px);
   }
 }
-@keyframes float {
+@keyframes nudge-x {
   50% {
-    transform: translateY(-7px);
+    transform: translateX(6px);
   }
 }
-.float {
-  animation: float 4s ease-in-out infinite;
+@keyframes float-a {
+  50% {
+    transform: translate(10px, -10px);
+  }
 }
-@keyframes spin-slow {
+@keyframes float-b {
+  50% {
+    transform: translate(-10px, 9px);
+  }
+}
+.float-a {
+  animation: float-a 5s ease-in-out infinite;
+}
+.float-b {
+  animation: float-b 6s ease-in-out infinite;
+}
+
+/* The small drawings */
+.i-steam {
+  animation: steam 2.6s ease-in-out infinite;
+}
+.i-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.6s linear infinite;
+}
+.i-door {
+  transform-origin: 22px 50px;
+  transition: transform 0.6s var(--ease-soft);
+}
+.eyebrow:hover .i-door {
+  transform: scaleX(0.45);
+}
+.i-lid {
+  transform-origin: 78px 44px;
+  transition: transform 0.5s var(--ease-soft);
+}
+.i-flip,
+.i-spin,
+.i-beat,
+.i-shackle,
+.i-flame {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.i-flip,
+.i-spin,
+.i-shackle {
+  transition: transform 0.7s var(--ease-soft);
+}
+:is(.eyebrow, .group):hover .i-lid {
+  transform: rotate(16deg) translateY(-4px);
+}
+:is(.eyebrow, .group):hover .i-flip {
+  transform: rotateY(360deg);
+}
+:is(.eyebrow, .group):hover .i-spin {
+  transform: rotate(180deg);
+}
+:is(.eyebrow, .group):hover .i-shackle {
+  transform: translateY(-9px);
+}
+:is(.eyebrow, .group):hover .i-beat {
+  animation: beat 0.7s ease-in-out infinite;
+}
+.i-flame {
+  transform-origin: top;
+  animation: beat 0.4s ease-in-out infinite;
+}
+@keyframes steam {
+  0%,
+  100% {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes beat {
+  50% {
+    transform: scale(1.16);
+  }
+}
+
+/* Me: the headphones come off when somebody is about to talk */
+.eyes {
+  transition: transform 0.18s ease-out;
+}
+.brows,
+.phones {
+  transition:
+    transform 0.55s var(--ease-soft),
+    opacity 0.35s;
+}
+.listening .phones {
+  animation: phones-off 0.8s var(--ease-soft) 0.35s forwards;
+}
+@keyframes phones-off {
   to {
-    transform: rotate(360deg);
+    transform: translate(8px, -30px) rotate(14deg);
+    opacity: 0;
   }
 }
-@keyframes spin-back {
+.listening-area:has([data-ask]:is(:hover, :focus-visible)) .phones {
+  transform: translate(8px, -26px) rotate(14deg);
+  opacity: 0;
+}
+.listening-area:has([data-ask]:is(:hover, :focus-visible)) .brows {
+  transform: translateY(-3px);
+}
+.interrupt::backdrop {
+  background: rgb(12 12 16 / 0.45);
+  animation: page-in 0.3s ease-out;
+}
+
+/* The drawings on Works */
+.group:hover .crowd-column {
+  animation: wave 1.1s ease-in-out infinite;
+}
+@keyframes wave {
+  35% {
+    transform: translateY(-9px);
+  }
+  70% {
+    transform: none;
+  }
+}
+.group:hover .my-seat {
+  animation: stand-up 0.9s var(--ease-soft) infinite alternate;
+}
+@keyframes stand-up {
   to {
-    transform: rotate(-360deg);
+    translate: 0 -14px;
   }
 }
-.orbit-spin {
-  animation: spin-slow 36s linear infinite;
+
+/* My favourite review */
+.bubble-text,
+.bubble-dots {
+  transform-origin: inherit;
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.2s;
 }
-.orbit-counter {
-  animation: spin-back 36s linear infinite;
+.bubble:not([data-state="said"]) .bubble-text,
+.bubble:not([data-state="typing"]) .bubble-dots {
+  transform: scale(0.6);
+  opacity: 0;
 }
-.orbit:hover .orbit-spin,
-.orbit:hover .orbit-counter {
-  animation-play-state: paused;
+.bubble-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 7px;
+  background: currentColor;
+  opacity: 0.55;
+  animation: typing 0.9s ease-in-out infinite;
+}
+.bubble-dots i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.bubble-dots i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+@keyframes typing {
+  40% {
+    transform: translateY(-5px);
+  }
+}
+.chat-caption-wait {
+  opacity: 0;
+}
+
+/* Finding me in the room */
+.ping-hint {
+  animation: ping-me 2.6s ease-out infinite;
+}
+.ping-found {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+@keyframes ping-me {
+  from {
+    transform: scale(0.4);
+    opacity: 0.8;
+  }
+  70%,
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* You, in the file with everybody else */
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-tool="inspect"], [data-tool="note"]) body,
+  html:not([data-tool="inspect"], [data-tool="note"]) body :not(input, textarea, select) {
+    cursor:
+      url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M22%2012L82%2046L54%2054L42%2084Z%22%20fill%3D%22%23FF5FA8%22%20stroke%3D%22%230C0C10%22%20stroke-width%3D%226%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 6 4,
+      auto;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #fff;
+}
+::-webkit-scrollbar-thumb {
+  min-height: 72px;
+  border: 4px solid #fff;
+  border-radius: 99px;
+  background: var(--accent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5fa8;
+}
+::-webkit-scrollbar-thumb:active {
+  background: #0c0c10;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--accent) #fff;
+  }
+}
+
+/* The first screen as a design file */
+.board-dots {
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+.board-pick {
+  animation: page-in 0.2s ease-out;
+}
+
+/* The Cook at work */
+.kitchen .flames path {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: beat 0.5s ease-in-out infinite alternate;
+}
+.kitchen .flames path:nth-child(2) {
+  animation-delay: -0.25s;
+}
+.kitchen .simmer {
+  transform-origin: 100px 128px;
+  animation: simmer 1.4s ease-in-out infinite;
+}
+.kitchen .lid {
+  transform-origin: 142px 72px;
+  animation: lid 1.4s ease-in-out infinite;
+  transition: rotate 0.5s var(--ease-soft);
+}
+.kitchen:hover .lid {
+  rotate: 28deg;
+}
+.kitchen .cook {
+  animation: stir 2.4s linear infinite;
+}
+@keyframes simmer {
+  50% {
+    transform: scale(1.025, 0.975);
+  }
+}
+@keyframes lid {
+  20% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+  45% {
+    transform: none;
+  }
+}
+@keyframes stir {
+  25% {
+    transform: translate(10px, 6px);
+  }
+  50% {
+    transform: translate(0, 12px);
+  }
+  75% {
+    transform: translate(-10px, 6px);
+  }
+}
+.i-vote {
+  transition: transform 0.5s var(--ease-soft);
+  animation: vote 3s ease-in-out infinite;
+}
+@keyframes vote {
+  40%,
+  70% {
+    transform: translateY(16px);
+  }
+}
+
+/* The photo strip runs edge to edge */
+.marquee.photo-strip {
+  mask-image: none;
+}
+.badge-sway {
+  animation: sway 3.6s ease-in-out infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+/* Cheers */
+.coffee-cup,
+.coffee-text,
+.coffee-cheers,
+.coffee-spark {
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+.coffee:hover :is(.coffee-cup, .coffee-text, .coffee-cheers, .coffee-spark) {
+  animation-duration: 1.6s;
+}
+.coffee-cup {
+  transform-origin: 50% 100%;
+  animation-name: clink;
+}
+.coffee-text {
+  transform-origin: 0 100%;
+  animation-name: clinked;
+}
+.coffee-cheers {
+  animation-name: cheers;
+}
+.coffee-spark {
+  animation-name: spark;
+}
+@keyframes clink {
+  0%,
+  56%,
+  100% {
+    transform: none;
+  }
+  24% {
+    transform: translateX(12px) rotate(16deg);
+  }
+  32% {
+    transform: translateX(-15px) rotate(-15deg);
+  }
+  42% {
+    transform: translateX(3px) rotate(5deg);
+  }
+}
+@keyframes clinked {
+  0%,
+  31%,
+  54%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: translateX(-10px) rotate(-1.4deg);
+  }
+  44% {
+    transform: translateX(3px) rotate(0.5deg);
+  }
+}
+@keyframes cheers {
+  0%,
+  31%,
+  80%,
+  100% {
+    transform: scale(0.4) rotate(-20deg);
+    opacity: 0;
+  }
+  38%,
+  70% {
+    transform: rotate(-8deg);
+    opacity: 1;
+  }
+}
+@keyframes spark {
+  0%,
+  31%,
+  48%,
+  100% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Space, for the paper */
+.stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 30px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 110px 90px, #fff, transparent),
+    radial-gradient(2px 2px at 170px 30px, #ffc531, transparent),
+    radial-gradient(1px 1px at 70px 150px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 200px 170px, #ff8fc0, transparent);
+  background-size: 230px 200px;
+}
+.fly {
+  animation: fly 3.4s ease-in-out infinite;
+}
+@keyframes fly {
+  50% {
+    transform: translate(14px, -14px) rotate(5deg);
+  }
+}
+.talk-bar {
+  transform-origin: bottom;
+  animation: talk 2.6s ease-in-out infinite;
+}
+@keyframes talk {
+  50% {
+    transform: scaleY(0.86);
+  }
 }
 
 /* Soft page transition */
@@ -197,22 +638,6 @@ html[data-intro] .intro {
   animation-play-state: paused;
 }
 
-/* "now" signature */
-@keyframes ping-soft {
-  0% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(2.8);
-  }
-}
-.ping-soft {
-  animation: ping-soft 2.4s ease-out infinite;
-}
-
 /* The lab stays put while you scroll through its three stages (see Lab.tsx) */
 @media (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .lab-track {
@@ -239,7 +664,8 @@ html[data-intro] .intro {
   .lab-code {
     line-height: 1.25rem;
   }
-  .lab-extra {
+  .lab-extra,
+  .lab-eyebrow {
     display: none;
   }
 }
@@ -269,9 +695,37 @@ html[data-intro] .intro {
 
 /* Footer signature */
 .wordmark {
-  font-size: clamp(2.75rem, 12vw, 9rem);
+  font-size: clamp(3.5rem, 17.2vw, 17rem);
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.07em;
+}
+
+.underline-grow::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.4rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-soft);
+}
+.underline-grow:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.wobble {
+  animation: wobble 5s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
 }
 
 /* Inspect mode outlines the structure of the page */
@@ -312,6 +766,23 @@ html[data-tool="note"] [data-cursor-tag] {
   }
   .word {
     opacity: 1 !important;
+    transform: none !important;
+  }
+  .bubble .bubble-text {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .bubble .bubble-dots {
+    display: none !important;
+  }
+  .chat-caption-wait {
+    opacity: 1;
+  }
+  .photo-slide {
+    transform: none !important;
+  }
+  .listening .phones {
+    opacity: 0;
   }
   .deck-card {
     transform: none !important;

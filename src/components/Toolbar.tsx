@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { setTool, useTool, type Tool } from "./tool-store";
+import { useScrollPlace } from "./use-scroll-place";
 
 const tools: { id: Tool; label: string; key: string; path: string }[] = [
   { id: "browse", label: "Browse", key: "V", path: "M5 3l13 8-6 1.5L9 18z" },
@@ -19,16 +20,9 @@ const hints: Record<Tool, string> = {
 /** A tiny design-tool toolbar: browse, inspect how it's built, or leave a note. */
 export function Toolbar() {
   const tool = useTool();
-  const [scrolled, setScrolled] = useState(false);
-  // Stays out of the way on the first screen; always there while a tool is in use
+  // Steps aside for the first screen and the signature at the bottom; always there while a tool is in use
+  const scrolled = useScrollPlace(200, 320);
   const shown = scrolled || tool !== "browse";
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 200);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {

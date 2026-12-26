@@ -4,15 +4,16 @@ import { useLenis } from "lenis/react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content";
+import { Eyebrow } from "./Eyebrow";
 import { setTool } from "./tool-store";
 
 const stages = ["think", "design", "build"] as const;
-const labels = { think: "Think", design: "Design", build: "Build" };
+const labels = { think: "Listen", design: "Draw", build: "Build" };
 const tones = [
-  { name: "Cobalt", value: "#2F54EB" },
-  { name: "Pine", value: "#0F7B5F" },
-  { name: "Ember", value: "#C2410C" },
-  { name: "Plum", value: "#7C3AED" },
+  { name: "Violet", value: "#5B3DF5" },
+  { name: "Blue", value: "#1F6BFF" },
+  { name: "Tomato", value: "#D93A19" },
+  { name: "Green", value: "#0B7A43" },
 ];
 // Must match the .lab-track media query in globals.css
 const PINNED = "(min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
@@ -64,14 +65,19 @@ export function Lab() {
     document.documentElement.style.setProperty("--accent", value);
   }
 
-  const initials = site.name.replace(/[[\]]/g, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
+  const initials = site.name.split(" ").map((w) => w[0]).join("");
 
   return (
     <section ref={track} aria-labelledby="lab-title" className="lab-track">
-      <div className="lab-stage mx-auto flex max-w-5xl flex-col justify-center px-5 py-24">
+      <div className="lab-stage mx-auto flex max-w-5xl flex-col justify-center px-5 py-28">
         <div className="text-center">
+          <div className="lab-eyebrow mb-5">
+            <Eyebrow from="headphones" to="laptop">
+              Listen, draw, build
+            </Eyebrow>
+          </div>
           <h2 id="lab-title" className="title">
-            Think. Design. Build.
+            One card, three of my jobs.
           </h2>
 
           <div role="group" aria-label="Stage" className="mt-6 inline-flex rounded-full border border-line p-1">
@@ -98,7 +104,7 @@ export function Lab() {
             ))}
           </div>
 
-          <p className="mx-auto mt-4 min-h-12 max-w-xl text-base text-muted">{site.process[current].line}</p>
+          <p className="mx-auto mt-4 min-h-12 max-w-xl text-muted">{site.process[current].line}</p>
         </div>
 
         <div className="mt-4 grid gap-4 md:grid-cols-2">

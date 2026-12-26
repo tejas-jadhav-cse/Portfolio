@@ -14,27 +14,24 @@ npm run dev
 
 Then open the address it prints (usually http://localhost:3000).
 
-## Make it yours
+## Change the words, jobs and projects
 
-All text, links, skills, numbers, experience and projects are in **`src/content.ts`**.
-Anything in `[square brackets]` is a placeholder.
+Every word on the site is in **`src/content.ts`**.
 
 | What | Where |
 | --- | --- |
-| Your CV | replace `public/cv.pdf` (keep the name) |
-| Your photo | add `public/me.jpg` (portrait, about 4:5) |
-| Photos in the drifting strip | add to `public/moments/`, then set `image` under `moments` |
-| Project images | add to `public/projects/`, then set `image: "/projects/name.jpg"` |
-| Accent colour | `accent` in `src/content.ts` |
+| Resume | replace `public/cv.pdf` (keep the name) |
+| Your picture on About | replace `public/me.webp`, or change `photo` |
+| Event, festival and campus photos | `public/moments/`, then `moments` and `education.image` |
+| Project screenshots | `public/projects/`, then `image` and `gallery` of the project |
+| Jobs, wins, skills, hobbies | `experience`, `wins`, `skills`, `hobbies` |
+| The five big things on Works | `things` (their drawings are in `src/components/Art.tsx`) |
+| Live projects and case studies | `projects` (`featured: true` puts one in the card deck on Home) |
+| Accent colour | `accent` |
+| Small drawings (mic, pot, door...) | `src/components/Icon.tsx` |
 
-- **Numbers:** replace `null` with a real number and it counts up on screen.
-- **Projects:** copy a block to add one. Filters are built from `category`, the page address
-  from `slug`, and the first three with `featured: true` appear on Home.
-- **Case studies:** each project has `role`, `outcome`, `sections` and `decisions`. Replace the
-  `...exampleStudy` line in a project with your own. Use only real results.
-- **Think, design, build:** the text for that section on Home is under `process`.
-- **Toolbar:** visitors can press `I` to inspect how the page is built, `N` to pin a note
-  that they can send you, and `Esc` to go back.
+Visitors can press `I` to inspect how the page is built, `N` to pin a note that they can
+send you, and `Esc` to go back.
 
 ## Put it online with Vercel
 
@@ -46,34 +43,22 @@ npm run build
 
 ### Option 1: through GitHub (recommended, redeploys on every push)
 
-1. Create an empty repository on github.com.
-2. In this folder, run these one at a time, using your own repository address:
-
-```powershell
-git init
-```
+1. This folder is already connected to https://github.com/tejas-jadhav-cse/Portfolio.
+   Commit and push your changes:
 
 ```powershell
 git add .
 ```
 
 ```powershell
-git commit -m "Portfolio"
+git commit -m "Redesign portfolio"
 ```
 
 ```powershell
-git branch -M main
+git push
 ```
 
-```powershell
-git remote add origin https://github.com/YOUR-USERNAME/portfolio.git
-```
-
-```powershell
-git push -u origin main
-```
-
-3. Sign in at vercel.com with GitHub, choose **Add New → Project**, import the repository,
+2. Sign in at vercel.com with GitHub, choose **Add New → Project**, import the repository,
    keep the detected settings and press **Deploy**.
 
 ### Option 2: straight from this folder
@@ -92,4 +77,4 @@ npx vercel --prod
   `src/content.ts` to it, and deploy again.
 - **LinkedIn preview:** paste your address into https://www.linkedin.com/post-inspector/
   to check the preview card, or to refresh it after changes.
-- **On your phone:** tap Download CV, Email and WhatsApp once to confirm they behave as expected.
+- **On your phone:** tap Download me, Email and WhatsApp once to confirm they behave as expected.
