@@ -30,8 +30,9 @@ export function CursorTag() {
 
     const read = (target: Element | null) => {
       const typing = target?.closest("input, textarea, select");
-      setLabel(target?.closest("[data-cursor]")?.getAttribute("data-cursor") || site.you.name);
-      showing = !typing;
+      const next = target?.closest("[data-cursor]")?.getAttribute("data-cursor") || site.you.name;
+      showing = !typing && next !== "-"; // "-" means something else is doing the talking
+      if (showing) setLabel(next);
       setVisible(showing);
       clearTimeout(nap);
       nap = setTimeout(() => setLabel(site.you.idle[naps++ % site.you.idle.length]), 7000);

@@ -128,6 +128,7 @@ export function Room() {
     let mine = 0;
     let frame = 0;
     let visible = false;
+    let lastThumb = 0;
 
     const build = () => {
       const box = area.getBoundingClientRect();
@@ -264,11 +265,19 @@ export function Room() {
       if (w) stroll(w);
       const mx = w ? w.x : crowd.x[mine];
       const my = w ? w.y : crowd.y[mine];
-      // Everybody makes way for the visitor, and for me when I walk about
-      const pushers = [...(pointer.current && !reduced ? [pointer.current] : []), ...(w ? [{ x: mx, y: my }] : [])];
       const reach = Math.max(70, crowd.step * 7);
+      // Everybody makes way for the visitor, for me when I walk about, and for the scroll thumb.
+      // Each one is a line from y to y2, so the tall thumb clears a tall space
+      const pushers: { x: number; y: number; y2: number; reach: number }[] = [];
+      if (pointer.current && !reduced) pushers.push({ ...pointer.current, y2: pointer.current.y, reach });
+      if (w) pushers.push({ x: mx, y: my, y2: my, reach });
+      const thumb = document.querySelector(".scroll-thumb")?.getBoundingClientRect();
+      const thumbTop = thumb?.height ? thumb.top - box.top : null; // no height on touch screens
+      if (thumb && thumbTop !== null) pushers.push({ x: width - 11, y: thumbTop + 6, y2: thumbTop + thumb.height - 6, reach: 30 }); // just enough to clear it
+      const thumbMoved = thumbTop !== null && Math.abs(thumbTop - lastThumb) > 0.2;
+      lastThumb = thumbTop ?? 0;
       const since = ripple.current ? (performance.now() - ripple.current) / 1000 : 9;
-      let moving = since < 1.6 || !!w;
+      let moving = since < 1.6 || !!w || thumbMoved;
 
       pen.clearRect(0, 0, width, height);
       for (let tone = 0; tone < tones.length; tone++) {
@@ -286,10 +295,10 @@ export function Room() {
           let wantY = 0;
           for (const p of pushers) {
             const dx = crowd.x[i] - p.x;
-            const dy = crowd.y[i] - p.y;
+            const dy = crowd.y[i] - Math.max(p.y, Math.min(p.y2, crowd.y[i]));
             const far = Math.hypot(dx, dy);
-            if (far < reach && far > 0) {
-              const push = (1 - far / reach) ** 2 * reach * 0.5;
+            if (far < p.reach && far > 0) {
+              const push = (1 - far / p.reach) ** 2 * p.reach * 0.5;
               wantX += (dx / far) * push;
               wantY += (dy / far) * push;
             }

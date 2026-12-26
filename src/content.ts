@@ -333,6 +333,54 @@ export const site = {
   },
   contactTitle: ["Your turn.", "I’m listening."],
   contactText: "I don’t bite. Unless it’s chocolate.",
+  // Said by the back-to-top button, a different one on each hover
+  backToTop: [
+    "Miss the top already?",
+    "Going up. Mind the headline.",
+    "Free lift. No music, sorry.",
+    "The top misses you too.",
+    "Round two? I like you.",
+    "Shortcut for lazy thumbs.",
+    "Take me with you!",
+    "Back to where we met. Aww.",
+    "Leaving? Say hi first.",
+    "3, 2, 1... wheee!",
+    "Cardio, but for your page.",
+    "The Cook has saved you a plate up there.",
+    "Plot twist: it starts again.",
+    "Up we go, bestie.",
+  ],
+  // Said by the scrollbar
+  scrollbar: {
+    // a different one on each hover
+    hover: [
+      "Hold my hand?",
+      "Pull me. I’m stretchy.",
+      "Oh, hello fingers.",
+      "Best slide in Nashik.",
+      "I go up. I go down. That’s my job.",
+      "Tickles!",
+      "Need a lift?",
+      "Psst. The good stuff is lower.",
+      "I’m thin, but I’m strong.",
+      "Grab on, bestie.",
+    ],
+    // while you pull it, from the top of the page to the bottom
+    ride: [
+      "Penthouse. Nice view.",
+      "Leaving so soon?",
+      "Ooh, keep going.",
+      "Smooth, right?",
+      "Halfway. Snack break?",
+      "You have great taste.",
+      "It gets better, promise.",
+      "Almost there...",
+      "I can smell coffee.",
+      "Ground floor. Coffee’s here.",
+    ],
+    // when you pull it too fast
+    fast: ["Wheeee!", "Slow down, I just ate!", "Hold on to your headphones!", "My hair!"],
+  },
   signOff: "Made in Nashik, after dinner.",
   coffee: { wrong: "right", right: ["wrong.", "cat.", "chai.", "me? No."], instead: "Don’t take the code. Take a coffee with me.", cheers: "Cheers!" },
 
